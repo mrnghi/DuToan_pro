@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DỰ TOÁN VN_AI PRO V2.9.4 — Pháp lý 2026–2027 • Agent AI 8 Bước • BigInt Engine</title>
+  <title>DỰ TOÁN VN_AI PRO V2.9.5 — Pháp lý 2026–2027 • Agent AI 8 Bước • BigInt Engine</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script crossorigin src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
   <script crossorigin src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
@@ -18,7 +18,7 @@
 <body class="bg-[#f1f5f9]">
   <div id="root">
     <div id="boot-status" style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-family:system-ui,sans-serif;color:#1e3a8a;font-weight:700;padding:24px;text-align:center;">
-      <div>Đang khởi động Dự Toán VN_AI Pro Enterprise V2.9.4...</div>
+      <div>Đang khởi động Dự Toán VN_AI Pro Enterprise V2.9.5...</div>
       <div id="boot-detail" style="font-size:12px;color:#64748b;font-weight:500;">Đang tải thư viện React &amp; Babel từ CDN...</div>
     </div>
   </div>
@@ -3326,6 +3326,215 @@ const INITIAL_NORMS_DB = [
     resources: [
       { resCode: 'VL.CAPFR4X16', name: 'Cáp chống cháy FR 4x16mm2 (Cadivi/Taya)', type: 'VL', unit: 'm', norm: 102, unitPrice: 268000 },
       { resCode: 'NC.EL40', name: 'Nhân công lắp đặt điện bậc 4,0/7', type: 'NC', unit: 'công', norm: 11.4, unitPrice: 350000 }
+    ]
+  },
+  {
+    id: 'n-38-ba11103b',
+    code: 'BA.11103B',
+    pack: 'LD',
+    normSetId: 'DM38_2026',
+    name: 'Kéo rải cáp điện lực Cu/XLPE/PVC (CXV) 2x4mm2 cấp nguồn ổ cắm/chiếu sáng',
+    unit: '100m',
+    category: 'Điện',
+    source: 'Thông tư 38/2026/TT-BXD (Phụ lục III — Hệ thống Điện)',
+    effectiveDate: '01/07/2026',
+    legalStatus: 'ACTIVE',
+    version: '2026.1',
+    status: 'OFFICIAL_VERIFIED',
+    isCustom: false,
+    resources: [
+      { resCode: 'VL.CAP2X4', name: 'Cáp điện Cu/XLPE/PVC 2x4mm2 (Cadivi)', type: 'VL', unit: 'm', norm: 102, unitPrice: 34500 },
+      { resCode: 'NC.EL40', name: 'Nhân công lắp đặt điện bậc 4,0/7', type: 'NC', unit: 'công', norm: 4.1, unitPrice: 350000 }
+    ]
+  },
+  {
+    id: 'n-38-ba11103c',
+    code: 'BA.11103C',
+    pack: 'LD',
+    normSetId: 'DM38_2026',
+    name: 'Kéo rải cáp điện lực Cu/XLPE/PVC (CXV) 2x6mm2 cấp nguồn thiết bị',
+    unit: '100m',
+    category: 'Điện',
+    source: 'Thông tư 38/2026/TT-BXD (Phụ lục III — Hệ thống Điện)',
+    effectiveDate: '01/07/2026',
+    legalStatus: 'ACTIVE',
+    version: '2026.1',
+    status: 'OFFICIAL_VERIFIED',
+    isCustom: false,
+    resources: [
+      { resCode: 'VL.CAP2X6', name: 'Cáp điện Cu/XLPE/PVC 2x6mm2 (Cadivi)', type: 'VL', unit: 'm', norm: 102, unitPrice: 49500 },
+      { resCode: 'NC.EL40', name: 'Nhân công lắp đặt điện bậc 4,0/7', type: 'NC', unit: 'công', norm: 4.6, unitPrice: 350000 }
+    ]
+  },
+  {
+    id: 'n-38-ba11103d',
+    code: 'BA.11103D',
+    pack: 'LD',
+    normSetId: 'DM38_2026',
+    name: 'Kéo rải cáp điện lực Cu/XLPE/PVC (CXV) 2x10mm2 cấp nguồn nhánh chính',
+    unit: '100m',
+    category: 'Điện',
+    source: 'Thông tư 38/2026/TT-BXD (Phụ lục III — Hệ thống Điện)',
+    effectiveDate: '01/07/2026',
+    legalStatus: 'ACTIVE',
+    version: '2026.1',
+    status: 'OFFICIAL_VERIFIED',
+    isCustom: false,
+    resources: [
+      { resCode: 'VL.CAP2X10', name: 'Cáp điện Cu/XLPE/PVC 2x10mm2 (Cadivi)', type: 'VL', unit: 'm', norm: 102, unitPrice: 76500 },
+      { resCode: 'NC.EL40', name: 'Nhân công lắp đặt điện bậc 4,0/7', type: 'NC', unit: 'công', norm: 5.5, unitPrice: 350000 }
+    ]
+  },
+  {
+    id: 'n-38-ba11109a',
+    code: 'BA.11109A',
+    pack: 'LD',
+    normSetId: 'DM38_2026',
+    name: 'Kéo rải cáp điện lực Cu/XLPE/PVC (CXV) 4x2,5mm2 cấp nguồn 3 pha',
+    unit: '100m',
+    category: 'Điện',
+    source: 'Thông tư 38/2026/TT-BXD (Phụ lục III — Hệ thống Điện)',
+    effectiveDate: '01/07/2026',
+    legalStatus: 'ACTIVE',
+    version: '2026.1',
+    status: 'OFFICIAL_VERIFIED',
+    isCustom: false,
+    resources: [
+      { resCode: 'VL.CAP4X25N', name: 'Cáp điện lực Cu/XLPE/PVC 4x2,5mm2 (Cadivi)', type: 'VL', unit: 'm', norm: 102, unitPrice: 41500 },
+      { resCode: 'NC.EL40', name: 'Nhân công lắp đặt điện bậc 4,0/7', type: 'NC', unit: 'công', norm: 5.2, unitPrice: 350000 }
+    ]
+  },
+  {
+    id: 'n-38-ba11109b',
+    code: 'BA.11109B',
+    pack: 'LD',
+    normSetId: 'DM38_2026',
+    name: 'Kéo rải cáp điện lực Cu/XLPE/PVC (CXV) 4x4mm2 cấp nguồn 3 pha',
+    unit: '100m',
+    category: 'Điện',
+    source: 'Thông tư 38/2026/TT-BXD (Phụ lục III — Hệ thống Điện)',
+    effectiveDate: '01/07/2026',
+    legalStatus: 'ACTIVE',
+    version: '2026.1',
+    status: 'OFFICIAL_VERIFIED',
+    isCustom: false,
+    resources: [
+      { resCode: 'VL.CAP4X4', name: 'Cáp điện lực Cu/XLPE/PVC 4x4mm2 (Cadivi)', type: 'VL', unit: 'm', norm: 102, unitPrice: 62500 },
+      { resCode: 'NC.EL40', name: 'Nhân công lắp đặt điện bậc 4,0/7', type: 'NC', unit: 'công', norm: 6.0, unitPrice: 350000 }
+    ]
+  },
+  {
+    id: 'n-38-ba11109c',
+    code: 'BA.11109C',
+    pack: 'LD',
+    normSetId: 'DM38_2026',
+    name: 'Kéo rải cáp điện lực Cu/XLPE/PVC (CXV) 4x6mm2 cấp nguồn 3 pha',
+    unit: '100m',
+    category: 'Điện',
+    source: 'Thông tư 38/2026/TT-BXD (Phụ lục III — Hệ thống Điện)',
+    effectiveDate: '01/07/2026',
+    legalStatus: 'ACTIVE',
+    version: '2026.1',
+    status: 'OFFICIAL_VERIFIED',
+    isCustom: false,
+    resources: [
+      { resCode: 'VL.CAP4X6', name: 'Cáp điện lực Cu/XLPE/PVC 4x6mm2 (Cadivi)', type: 'VL', unit: 'm', norm: 102, unitPrice: 89500 },
+      { resCode: 'NC.EL40', name: 'Nhân công lắp đặt điện bậc 4,0/7', type: 'NC', unit: 'công', norm: 7.2, unitPrice: 350000 }
+    ]
+  },
+  {
+    id: 'n-38-ba11300d',
+    code: 'BA.11300D',
+    pack: 'LD',
+    normSetId: 'DM38_2026',
+    name: 'Kéo rải cáp điện chống cháy FR Cu/Mica/XLPE/FR-PVC 2x4mm2 cho hệ thống ưu tiên PCCC',
+    unit: '100m',
+    category: 'Điện',
+    source: 'Thông tư 38/2026/TT-BXD (Phụ lục III — Hệ thống Điện)',
+    effectiveDate: '01/07/2026',
+    legalStatus: 'ACTIVE',
+    version: '2026.1',
+    status: 'OFFICIAL_VERIFIED',
+    isCustom: false,
+    resources: [
+      { resCode: 'VL.CAPFR2X4', name: 'Cáp chống cháy FR 2x4mm2 (Cadivi/Taya)', type: 'VL', unit: 'm', norm: 102, unitPrice: 54000 },
+      { resCode: 'NC.EL40', name: 'Nhân công lắp đặt điện bậc 4,0/7', type: 'NC', unit: 'công', norm: 4.8, unitPrice: 350000 }
+    ]
+  },
+  {
+    id: 'n-38-ba11300e',
+    code: 'BA.11300E',
+    pack: 'LD',
+    normSetId: 'DM38_2026',
+    name: 'Kéo rải cáp điện chống cháy FR Cu/Mica/XLPE/FR-PVC 4x10mm2 cấp nguồn hệ thống ưu tiên PCCC',
+    unit: '100m',
+    category: 'Điện',
+    source: 'Thông tư 38/2026/TT-BXD (Phụ lục III — Hệ thống Điện)',
+    effectiveDate: '01/07/2026',
+    legalStatus: 'ACTIVE',
+    version: '2026.1',
+    status: 'OFFICIAL_VERIFIED',
+    isCustom: false,
+    resources: [
+      { resCode: 'VL.CAPFR4X10', name: 'Cáp chống cháy FR 4x10mm2 (Cadivi/Taya)', type: 'VL', unit: 'm', norm: 102, unitPrice: 182000 },
+      { resCode: 'NC.EL40', name: 'Nhân công lắp đặt điện bậc 4,0/7', type: 'NC', unit: 'công', norm: 9.4, unitPrice: 350000 }
+    ]
+  },
+  {
+    id: 'n-38-ba11302',
+    code: 'BA.11302',
+    pack: 'LD',
+    normSetId: 'DM38_2026',
+    name: 'Kéo rải cáp điện chống cháy FR Cu/Mica/XLPE/FR-PVC 4x35mm2 cấp nguồn hệ thống ưu tiên PCCC',
+    unit: '100m',
+    category: 'Điện',
+    source: 'Thông tư 38/2026/TT-BXD (Phụ lục III — Hệ thống Điện)',
+    effectiveDate: '01/07/2026',
+    legalStatus: 'ACTIVE',
+    version: '2026.1',
+    status: 'OFFICIAL_VERIFIED',
+    isCustom: false,
+    resources: [
+      { resCode: 'VL.CAPFR4X35', name: 'Cáp chống cháy FR 4x35mm2 (Cadivi/Taya)', type: 'VL', unit: 'm', norm: 102, unitPrice: 535000 },
+      { resCode: 'NC.EL45', name: 'Nhân công lắp đặt điện bậc 4,5/7', type: 'NC', unit: 'công', norm: 15.8, unitPrice: 380000 }
+    ]
+  },
+  {
+    id: 'n-38-ba11306',
+    code: 'BA.11306',
+    pack: 'LD',
+    normSetId: 'DM38_2026',
+    name: 'Kéo rải cáp điện chống cháy FR Cu/Mica/XLPE/FR-PVC 1x95mm2 trục chính hệ thống ưu tiên PCCC',
+    unit: '100m',
+    category: 'Điện',
+    source: 'Thông tư 38/2026/TT-BXD (Phụ lục III — Hệ thống Điện)',
+    effectiveDate: '01/07/2026',
+    legalStatus: 'ACTIVE',
+    version: '2026.1',
+    status: 'OFFICIAL_VERIFIED',
+    isCustom: false,
+    resources: [
+      { resCode: 'VL.CAPFR1X95', name: 'Cáp chống cháy FR 1x95mm2 (Cadivi/Taya)', type: 'VL', unit: 'm', norm: 102, unitPrice: 345000 },
+      { resCode: 'NC.EL45', name: 'Nhân công lắp đặt điện bậc 4,5/7', type: 'NC', unit: 'công', norm: 12.2, unitPrice: 380000 }
+    ]
+  },
+  {
+    id: 'n-38-ba11009',
+    code: 'BA.11009',
+    pack: 'LD',
+    normSetId: 'DM38_2026',
+    name: 'Kéo rải dây điện đơn Cu/PVC (CV) 1x150mm2 trục chính / tiếp địa',
+    unit: '100m',
+    category: 'Điện',
+    source: 'Thông tư 38/2026/TT-BXD (Phụ lục III — Hệ thống Điện)',
+    effectiveDate: '01/07/2026',
+    legalStatus: 'ACTIVE',
+    version: '2026.1',
+    status: 'OFFICIAL_VERIFIED',
+    isCustom: false,
+    resources: [
+      { resCode: 'VL.CV1X150', name: 'Dây điện đơn Cu/PVC 1x150mm2 (Cadivi)', type: 'VL', unit: 'm', norm: 102, unitPrice: 465000 },
+      { resCode: 'NC.EL45', name: 'Nhân công lắp đặt điện bậc 4,5/7', type: 'NC', unit: 'công', norm: 13.5, unitPrice: 380000 }
     ]
   },
   {
@@ -6879,7 +7088,7 @@ function App() {
     );
   };
 
-  // Trích xuất thông số kỹ thuật chuyên sâu V2.9.4: Khóa chặt Cáp điện, Đường kính, Chủng loại & ĐVT
+  // Trích xuất thông số kỹ thuật chuyên sâu V2.9.5: Khóa chặt Cáp điện, Đường kính, Chủng loại & ĐVT
   const extractTechSpecs = (text) => {
     const low = String(text || '').toLowerCase();
     // 1. Đường kính (D20, D25, DN50, Ø63, phi 110) và khoảng đường kính (DN80–DN100, D20-D25)
@@ -6899,11 +7108,13 @@ function App() {
       if (isFinite(v) && v >= 6 && v <= 2000) diams.add(v);
     }
 
-    // 2. Nhận diện ngữ cảnh Cáp / Dây điện & phân loại chi tiết 6 chủng loại cáp
-    const isTrayContext = /(máng cáp|thang cáp|khay cáp)/i.test(low);
-    const isCableContext =
-      !isTrayContext &&
-      /(cáp\b|dây điện|dây đơn|dây dẫn|xlpe|cxv|cvv|\bcv\b|fr-pvc|dsta|swa|chống cháy\s*fr|tiếp địa|đồng trần)/i.test(low);
+    // 2. Nhận diện ngữ cảnh Cáp / Dây điện & phân loại chi tiết 7 chủng loại cáp
+    const isLedStripContext = /(đèn dây|đèn led|led dây|hắt trần)/i.test(low);
+    const isCableAction =
+      !isLedStripContext &&
+      /(kéo rải|kéo cáp|cáp điện|cáp mạng|cáp quang|cáp điều khiển|cáp chống cháy|dây điện|dây đơn|dây dẫn|dây\s+cu\b|cu\/pvc|cu\/xlpe|cu\/mica|xlpe|cxv|cvv|\bcv\b|fr-pvc|dsta|swa|chống cháy\s*fr|tiếp địa|đồng trần)/i.test(low);
+    const isTrayContext = !isCableAction && /(máng cáp|thang cáp|khay cáp)/i.test(low);
+    const isCableContext = !isTrayContext && !isLedStripContext && (isCableAction || /cáp\b/i.test(low));
 
     let cableSubtype = null;
     if (isCableContext) {
@@ -6911,21 +7122,28 @@ function App() {
       else if (/cáp quang|\b\d+fo\b/i.test(low)) cableSubtype = 'CAP_QUANG';
       else if (/(chống cháy|\bfr\b|mica|fr-pvc|lshf|lszh)/i.test(low)) cableSubtype = 'CAP_CHONG_CHAY';
       else if (/(điều khiển|chống nhiễu|tín hiệu|shield|rs485)/i.test(low)) cableSubtype = 'CAP_DIEU_KHIEN';
+      else if (/(dây đơn|\bcv\b|cu\/pvc(?!.*xlpe))/i.test(low)) cableSubtype = 'DAY_DON';
       else if (/(tiếp địa|đồng trần|vàng xanh|nối đất)/i.test(low)) cableSubtype = 'CAP_TIEP_DIA';
       else if (/(dsta|sta\b|swa\b|bọc giáp|cáp ngầm)/i.test(low)) cableSubtype = 'CAP_BOC_GIAP';
-      else if (/(dây đơn|\bcv\b|cu\/pvc(?!.*xlpe))/i.test(low)) cableSubtype = 'DAY_DON';
       else cableSubtype = 'CAP_DIEN_LUC';
     }
 
-    // 3. Bóc tách tiết diện cáp chuẩn (CHỈ trong ngữ cảnh cáp/dây — tránh nhầm 600x600 gạch/đèn hay 300x100 máng)
+    // 3. Bóc tách tiết diện cáp chuẩn & chuẩn hóa số (4x6.0 -> 4x6, 4x4.0 -> 4x4, 2x4.0 -> 2x4)
+    const normNum = (s) => {
+      const n = Number(s);
+      return isFinite(n) ? String(n) : s;
+    };
     const cableSections = [];
     if (isCableContext) {
-      // Dạng tổ hợp: 3x50+1x25, 4x25+E16, 3x2.5+1x1.5
       const cleanCab = low.replace(/×/g, 'x').replace(/,/g, '.');
+      // Dạng tổ hợp: 3x50+1x25, 4x25+E16, 3x2.5+1x1.5
       const comboRe = /(\d+\s*x\s*\d+(?:\.\d+)?(?:\s*\+\s*(?:\d+\s*x\s*|e\s*)?\d+(?:\.\d+)?)+)/gi;
       let cb;
       while ((cb = comboRe.exec(cleanCab)) !== null) {
-        cableSections.push(cb[1].replace(/\s+/g, ''));
+        const normalizedCombo = cb[1]
+          .replace(/\s+/g, '')
+          .replace(/(\d+(?:\.\d+)?)/g, (m) => normNum(m));
+        cableSections.push(normalizedCombo);
       }
       if (cableSections.length === 0) {
         const pairRe = /(\d+)\s*x\s*(\d+(?:\.\d+)?)(?:\s*mm2?)?/gi;
@@ -6934,17 +7152,17 @@ function App() {
           const cores = Number(pm[1]);
           const area = Number(pm[2]);
           if (cores >= 1 && cores <= 60 && area >= 0.5 && area <= 1000) {
-            cableSections.push(`${cores}x${pm[2]}`);
+            cableSections.push(`${normNum(cores)}x${normNum(area)}`);
           }
         }
       }
       // Dạng đơn lõi không ghi "1x": VD "CV 2.5mm2", "Cu/PVC 4mm2", "M50mm2", "tiếp địa 16mm2"
       if (cableSections.length === 0) {
-        const singleRe = /(?:^|[\s(/])(?:m)?(\d+(?:\.\d+)?)\s*mm2?\b|\bm(10|16|25|35|50|70|95|120)\b/gi;
+        const singleRe = /(?:^|[\s(/])(?:m)?(\d+(?:\.\d+)?)\s*mm2?\b|\bm(10|16|25|35|50|70|95|120|150)\b/gi;
         let sm;
         while ((sm = singleRe.exec(cleanCab)) !== null) {
           const val = sm[1] || sm[2];
-          if (val) cableSections.push(`1x${val}`);
+          if (val) cableSections.push(`1x${normNum(val)}`);
         }
       }
     }
@@ -7153,7 +7371,7 @@ function App() {
       return {
         suggestedCode: 'KHÔNG ĐỦ CĂN CỨ',
         normName: 'Chuyển Tạm tính (TT) — Không gắn đơn giá (khác chủng loại / kích thước / ĐVT)',
-        source: 'Bộ lọc quy cách & ĐVT V2.9.4',
+        source: 'Bộ lọc quy cách & ĐVT V2.9.5',
         version: '-',
         unit: boqUnit || '-',
         reason: rejectReason,
@@ -8824,7 +9042,7 @@ function App() {
             </div>
             <span className="font-extrabold text-sm tracking-tight whitespace-nowrap">DỰ TOÁN VN_AI</span>
             <span className="hidden xl:inline-block text-[11px] text-blue-100/90 font-medium truncate">
-              • V2.9.4 PRO • {normsDB.length} Định mức nhúng, 8-Sheet Excel, Agent AI 8 Bước &amp; WBS
+              • V2.9.5 PRO • {normsDB.length} Định mức nhúng, 8-Sheet Excel, Agent AI 8 Bước &amp; WBS
             </span>
           </div>
         </div>
@@ -9311,7 +9529,7 @@ function App() {
                 <div className="flex items-start gap-3">
                   <Sparkles className="w-5 h-5 text-amber-300 shrink-0 mt-0.5" />
                   <div>
-                    <div className="font-bold text-sm text-amber-300">2.0 Agent AI — Quy trình Lập Dự toán Chuẩn 8 Bước (V2.9.4)</div>
+                    <div className="font-bold text-sm text-amber-300">2.0 Agent AI — Quy trình Lập Dự toán Chuẩn 8 Bước (V2.9.5)</div>
                     <div className="text-[11px] text-blue-100 mt-0.5">
                       Nguyên tắc an toàn: AI chỉ gợi ý từ kho <b>OFFICIAL_VERIFIED (TT 38/2026)</b>, <b>không bịa mã</b>, <b>không tự đổi giá</b>. Mọi dòng bắt buộc kỹ sư soát &amp; duyệt.
                     </div>
@@ -12003,7 +12221,7 @@ function App() {
           (new Function(compiled))();
         } catch (err) {
           showBootError(
-            'Lỗi biên dịch hoặc khởi chạy ứng dụng (V2.9.4)',
+            'Lỗi biên dịch hoặc khởi chạy ứng dụng (V2.9.5)',
             (err && err.stack) ? err.stack : String(err)
           );
         }
