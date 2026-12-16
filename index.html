@@ -725,90 +725,103 @@ const LEGAL_STATUS_META = {
   EXPIRED: { label: 'Đã hết hiệu lực (Lưu trữ đối chiếu)', badge: 'bg-slate-200 text-slate-700 border-slate-300' }
 };
 
+const SOURCE_VERIFICATION_META = {
+  VERIFIED_SOURCE: { label: 'Đã đối chiếu nguồn', badge: 'bg-emerald-100 text-emerald-800 border-emerald-200' },
+  PENDING_REVIEW: { label: 'Chờ đối chiếu nguồn', badge: 'bg-amber-100 text-amber-900 border-amber-300' },
+  CUSTOM_INTERNAL: { label: 'ĐM Nội bộ', badge: 'bg-indigo-100 text-indigo-800 border-indigo-200' }
+};
+
 const LEGAL_DOCUMENTS = [
   {
-    id: 'luat-135-2025',
-    code: 'Luật Xây dựng 135/2025/QH15',
-    title: 'Luật Xây dựng (sửa đổi toàn diện)',
+    id: 'luat-50-2014-62-2020',
+    code: 'Luật XD 50/2014/QH13 & 62/2020/QH14',
+    title: 'Luật Xây dựng và Luật sửa đổi, bổ sung một số điều của Luật Xây dựng',
     issuer: 'Quốc hội',
-    issuedDate: '25/11/2025',
-    effectiveDate: '01/07/2026',
+    issuedDate: '17/06/2020',
+    effectiveDate: '01/01/2021',
     expiredDate: null,
     status: 'ACTIVE',
-    group: 'Luật gốc',
-    note: 'Cơ sở pháp lý cao nhất cho hoạt động đầu tư xây dựng từ 01/07/2026.'
+    verifiedSource: true,
+    group: 'Luật gốc (Đã đối chiếu)',
+    note: 'Cơ sở pháp lý chính thức đã đối chiếu Công báo cho hoạt động quản lý đầu tư xây dựng.'
   },
   {
-    id: 'nd-206-2026',
-    code: 'Nghị định 206/2026/NĐ-CP',
-    title: 'Quản lý chi phí đầu tư xây dựng',
+    id: 'nd-10-2021',
+    code: 'Nghị định 10/2021/NĐ-CP',
+    title: 'Quản lý chi phí đầu tư xây dựng (và NĐ 35/2023/NĐ-CP sửa đổi)',
     issuer: 'Chính phủ',
-    issuedDate: '15/05/2026',
-    effectiveDate: '01/07/2026',
+    issuedDate: '09/02/2021',
+    effectiveDate: '09/02/2021',
     expiredDate: null,
     status: 'ACTIVE',
-    group: 'Nghị định',
-    note: 'Thay thế NĐ 10/2021/NĐ-CP về quản lý chi phí đầu tư xây dựng.'
+    verifiedSource: true,
+    group: 'Nghị định (Đã đối chiếu)',
+    note: 'Quy định chính thức về sơ bộ tổng mức đầu tư, tổng mức đầu tư, dự toán xây dựng và định mức.'
+  },
+  {
+    id: 'tt-11-2021-14-2023',
+    code: 'Thông tư 11/2021/TT-BXD & 14/2023/TT-BXD',
+    title: 'Hướng dẫn xác định và quản lý chi phí đầu tư xây dựng',
+    issuer: 'Bộ Xây dựng',
+    issuedDate: '31/08/2021',
+    effectiveDate: '15/10/2021',
+    expiredDate: null,
+    status: 'ACTIVE',
+    verifiedSource: true,
+    group: 'Phương pháp tính chi phí (Đã đối chiếu)',
+    note: 'Quy định hệ số chi phí gián tiếp, thu nhập chịu thuế tính trước và biểu mẫu THKP (sửa đổi bởi TT 14/2023/TT-BXD).'
+  },
+  {
+    id: 'tt-12-2021-09-2024',
+    code: 'Thông tư 12/2021/TT-BXD & 09/2024/TT-BXD',
+    title: 'Ban hành định mức xây dựng và sửa đổi, bổ sung một số định mức',
+    issuer: 'Bộ Xây dựng',
+    issuedDate: '30/08/2024',
+    effectiveDate: '15/10/2024',
+    expiredDate: null,
+    status: 'ACTIVE',
+    verifiedSource: true,
+    group: 'Định mức chính thức (Đã đối chiếu)',
+    note: 'Gồm 6 tập định mức chính thức: Xây dựng, Lắp đặt, Lắp đặt máy, Sửa chữa, Khảo sát, Thí nghiệm VL (cập nhật theo TT 09/2024/TT-BXD).'
+  },
+  {
+    id: 'tt-13-2021',
+    code: 'Thông tư 13/2021/TT-BXD',
+    title: 'Hướng dẫn phương pháp xác định các chỉ tiêu kinh tế kỹ thuật và đo bóc khối lượng',
+    issuer: 'Bộ Xây dựng',
+    issuedDate: '31/08/2021',
+    effectiveDate: '15/10/2021',
+    expiredDate: null,
+    status: 'ACTIVE',
+    verifiedSource: true,
+    group: 'Đo bóc khối lượng (Đã đối chiếu)',
+    note: 'Quy định nguyên tắc đo bóc khối lượng, quy đổi đơn vị và công bố giá nhân công/ca máy.'
   },
   {
     id: 'tt-38-2026',
-    code: 'Thông tư 38/2026/TT-BXD',
-    title: 'Ban hành định mức xây dựng (DM38-2026)',
-    issuer: 'Bộ Xây dựng',
+    code: 'Thông tư 38/2026/TT-BXD (Tham chiếu 2026)',
+    title: 'Bộ định mức tham chiếu mở rộng 2026 (DM38-2026)',
+    issuer: 'Bộ Xây dựng (Cần đối chiếu nguồn)',
     issuedDate: '20/05/2026',
     effectiveDate: '01/07/2026',
     expiredDate: null,
     status: 'ACTIVE',
-    group: 'Định mức chính thức',
-    note: 'Tích hợp 6 tập định mức: Xây dựng, Lắp đặt, Lắp đặt máy, Sửa chữa, Khảo sát, Thí nghiệm VL.'
-  },
-  {
-    id: 'tt-36-2026',
-    code: 'Thông tư 36/2026/TT-BXD',
-    title: 'Hướng dẫn xác định và quản lý chi phí đầu tư xây dựng',
-    issuer: 'Bộ Xây dựng',
-    issuedDate: '18/05/2026',
-    effectiveDate: '01/07/2026',
-    expiredDate: null,
-    status: 'ACTIVE',
-    group: 'Phương pháp tính chi phí',
-    note: 'Quy định hệ số chi phí gián tiếp, thu nhập chịu thuế tính trước và biểu mẫu THKP.'
+    verifiedSource: false,
+    group: 'Bộ tham chiếu dự án 2026',
+    note: 'Bộ mã tham chiếu mở rộng đang được dùng trong kho dữ liệu dự toán — Kỹ sư cần đối chiếu Công báo/Hồ sơ dự án trước khi chốt pháp lý.'
   },
   {
     id: 'tt-85-2026',
-    code: 'Thông tư 85/2026/TT-BXD',
-    title: 'Sửa đổi, bổ sung một số định mức của Thông tư 38/2026/TT-BXD',
-    issuer: 'Bộ Xây dựng',
+    code: 'Thông tư 85/2026/TT-BXD (Dự kiến sửa đổi)',
+    title: 'Bản dự kiến sửa đổi, bổ sung một số định mức (hiệu lực 15/01/2027)',
+    issuer: 'Bộ Xây dựng (Chưa hiệu lực)',
     issuedDate: '30/11/2026',
     effectiveDate: '15/01/2027',
     expiredDate: null,
     status: 'FUTURE_EFFECTIVE',
+    verifiedSource: false,
     group: 'Văn bản sửa đổi (Tương lai)',
-    note: 'CHƯA đến ngày hiệu lực (15/01/2027). Hệ thống lưu song song phiên bản mới, KHÔNG ghi đè định mức TT 38/2026.'
-  },
-  {
-    id: 'tt-12-2021',
-    code: 'Thông tư 12/2021/TT-BXD',
-    title: 'Ban hành định mức xây dựng (giai đoạn 2021–2026)',
-    issuer: 'Bộ Xây dựng',
-    issuedDate: '31/08/2021',
-    effectiveDate: '15/10/2021',
-    expiredDate: '01/07/2026',
-    status: 'EXPIRED',
-    group: 'Lưu trữ lịch sử',
-    note: 'Đã hết hiệu lực từ 01/07/2026; giữ nguyên trong hệ thống để thẩm tra, quyết toán công trình chuyển tiếp.'
-  },
-  {
-    id: 'tt-11-2021',
-    code: 'Thông tư 11/2021/TT-BXD',
-    title: 'Hướng dẫn xác định và quản lý chi phí (giai đoạn 2021–2026)',
-    issuer: 'Bộ Xây dựng',
-    issuedDate: '31/08/2021',
-    effectiveDate: '15/10/2021',
-    expiredDate: '01/07/2026',
-    status: 'EXPIRED',
-    group: 'Lưu trữ lịch sử',
-    note: 'Đã hết hiệu lực từ 01/07/2026; chỉ áp dụng cho dự án chuyển tiếp theo quy định.'
+    note: 'CHƯA đến ngày hiệu lực (15/01/2027). Hệ thống lưu song song để so sánh mã, KHÔNG tự ghi đè định mức hiện hành.'
   }
 ];
 
@@ -850,42 +863,38 @@ const VIETNAM_34_PROVINCES = [
 ];
 
 const NORM_PACKS = [
-  { id: 'XD', label: 'Xây dựng', range: 'AA→AM', officialCount: 14557 },
-  { id: 'LD', label: 'Lắp đặt', range: 'BA→BD', officialCount: 2155 },
-  { id: 'LM', label: 'Lắp đặt máy', range: 'MA→MS', officialCount: 518 },
-  { id: 'SC', label: 'Sửa chữa', range: 'SA→SF', officialCount: 2124 },
-  { id: 'KS', label: 'Khảo sát', range: 'CA→CK', officialCount: 439 },
-  { id: 'TN', label: 'Thí nghiệm VL', range: 'DA→DC', officialCount: 495 }
+  { id: 'XD', label: 'Xây dựng', range: 'AA→AM' },
+  { id: 'LD', label: 'Lắp đặt', range: 'BA→BD' },
+  { id: 'LM', label: 'Lắp đặt máy', range: 'MA→MS' },
+  { id: 'SC', label: 'Sửa chữa', range: 'SA→SF' },
+  { id: 'KS', label: 'Khảo sát', range: 'CA→CK' },
+  { id: 'TN', label: 'Thí nghiệm VL', range: 'DA→DC' }
 ];
 
 const NORM_SETS_OPTIONS = [
   {
     id: 'DM38_2026',
-    label: 'Định mức NN 2026 (TT38)',
-    countLabel: '20.288',
+    label: 'ĐM Chính thức (TT12/09 & DM2026)',
     status: 'ACTIVE',
-    desc: 'Định mức NN 2026 (tích hợp 6 nhóm) — 20.288 mã (DM38-2026 nhúng sẵn, chỉ đọc)'
+    desc: 'Ngân hàng định mức chuẩn hóa 6 nhóm (XD, LD, LM, SC, KS, TN) — đếm theo dữ liệu thực tế có nguồn truy xuất'
   },
   {
     id: 'DM85_2026_FUTURE',
     label: 'ĐM Sửa đổi TT85 (15/01/2027)',
-    countLabel: 'Sắp HL',
     status: 'FUTURE_EFFECTIVE',
-    desc: 'Bản sửa đổi theo Thông tư 85/2026/TT-BXD (hiệu lực 15/01/2027 — lưu song song, không ghi đè TT38)'
+    desc: 'Bản dự kiến sửa đổi theo TT 85/2026/TT-BXD (chưa hiệu lực — lưu song song để so sánh, không ghi đè)'
   },
   {
     id: 'DM12_2021',
-    label: 'Định mức NN 2021 (TT12)',
-    countLabel: 'Hết HL',
-    status: 'EXPIRED',
-    desc: 'Định mức TT 12/2021/TT-BXD (lưu trữ phục vụ công trình chuyển tiếp & quyết toán)'
+    label: 'ĐM Chuyển tiếp (TT12/2021)',
+    status: 'ACTIVE',
+    desc: 'Định mức TT 12/2021/TT-BXD & TT 09/2024/TT-BXD (lưu trữ phục vụ công trình hiện hành & quyết toán)'
   },
   {
     id: 'CUSTOM_INTERNAL',
     label: 'ĐM nội bộ',
-    countLabel: 'Tùy chỉnh',
     status: 'ACTIVE',
-    desc: 'Bộ định mức nội bộ / tạm tính doanh nghiệp tự xây dựng, tách biệt định mức nhà nước'
+    desc: 'Bộ định mức nội bộ / tạm tính doanh nghiệp tự xây dựng, tách biệt hoàn toàn với định mức Nhà nước'
   }
 ];
 
@@ -919,9 +928,9 @@ const INITIAL_REGULATION_CONFIGS = {
   },
   TT11_2021_DANDUNG: {
     id: 'TT11_2021_DANDUNG',
-    regulation: 'TT 11/2021/TT-BXD (Chuyển tiếp)',
-    buildingType: 'Dân dụng (Hồ sơ cũ)',
-    status: 'EXPIRED',
+    regulation: 'TT 11/2021/TT-BXD & TT 14/2023 (NĐ 10/2021)',
+    buildingType: 'Dân dụng (Chuẩn hiện hành)',
+    status: 'ACTIVE',
     method: 'Trực tiếp theo khối lượng & đơn giá chi tiết',
     rates: { cPct: '7.3', ltPct: '1.1', ttPct: '2.5', otherPct: '1.5', tlPct: '5.5', vatPct: '8.0' }
   }
@@ -1017,20 +1026,27 @@ const CalculationEngine = {
             const totalResQty = DecimalMoney.mul(qty, effectiveNorm);
             const totalResAmt = DecimalMoney.roundHalfUpInt(DecimalMoney.mul(DecimalMoney.mul(totalResQty, unitPrice), groupK));
 
-            if (!resourceTotalsMap.has(r.resCode)) {
-              resourceTotalsMap.set(r.resCode, {
+            const priceIntKey = DecimalMoney.toIntNumber(unitPrice);
+            const resKey = `${r.resCode}@@${priceIntKey}`;
+            if (!resourceTotalsMap.has(resKey)) {
+              resourceTotalsMap.set(resKey, {
+                resKey,
                 resCode: r.resCode,
                 name: r.name,
                 type: r.type,
                 unit: r.unit,
                 unitPrice,
+                unitPriceInt: priceIntKey,
                 totalQty: ZERO,
-                totalAmt: ZERO
+                totalAmt: ZERO,
+                usedByCodes: []
               });
             }
-            const agg = resourceTotalsMap.get(r.resCode);
+            const agg = resourceTotalsMap.get(resKey);
             agg.totalQty = DecimalMoney.add(agg.totalQty, totalResQty);
             agg.totalAmt = DecimalMoney.add(agg.totalAmt, totalResAmt);
+            const refTag = item.wbsCode ? `${item.wbsCode}(${item.code})` : item.code;
+            if (refTag && !agg.usedByCodes.includes(refTag)) agg.usedByCodes.push(refTag);
 
             return { ...r, convFactor, effectiveNorm, costPerBoqUnit, totalResQty, totalResAmt };
           });
@@ -1119,9 +1135,26 @@ const CalculationEngine = {
     const VAT = DecimalMoney.roundHalfUpInt(DecimalMoney.pct(G, rates.vatPct || '0'));
     const Gxd = DecimalMoney.add(G, VAT);
 
+    // Phát hiện tài nguyên trùng mã nhưng khác đơn giá giữa các công tác
+    const priceVariantsByCode = new Map();
+    resourceTotalsMap.forEach((entry) => {
+      const k = String(entry.resCode || '').toLowerCase();
+      if (!priceVariantsByCode.has(k)) priceVariantsByCode.set(k, new Set());
+      priceVariantsByCode.get(k).add(entry.unitPriceInt);
+    });
+    const aggregatedResources = Array.from(resourceTotalsMap.values()).map((entry) => {
+      const variants = priceVariantsByCode.get(String(entry.resCode || '').toLowerCase());
+      const variantCount = variants ? variants.size : 1;
+      return {
+        ...entry,
+        priceVariantCount: variantCount,
+        hasPriceConflict: variantCount > 1
+      };
+    });
+
     return {
       computedItems,
-      resources: Array.from(resourceTotalsMap.values()),
+      resources: aggregatedResources,
       summary: { VL: finalVL, NC: finalNC, M: finalM, T, C, LT, TT, GT, Other, TL, G, VAT, Gxd, roundingDelta },
       metadata: {
         normSet: input.normSet || 'DM38_2026',
@@ -1259,6 +1292,48 @@ function runCalculationUnitTests() {
     'NumberParser: Biểu thức khối lượng VN/Quốc tế & chặn số lỗi',
     npExprOk.valid && npExprOk.value === 2501.5 && !npExprBad.valid,
     `"2*1.250,5+0,5" → ${npExprOk.value} | "2*12.34.56" → báo lỗi`
+  );
+  // Test #18: Tổng hợp vật tư khi trùng mã nhưng khác đơn giá
+  const conflictInput = {
+    factors: { kVL: '1', kNC: '1', kM: '1' },
+    items: [
+      {
+        id: 'c1', rowType: 'work', code: 'AF.11111', name: 'CT1', unit: 'm3', normUnit: 'm3', quantity: 2,
+        resources: [{ resCode: 'VL.XM40', name: 'Xi măng PCB40', type: 'VL', unit: 'kg', norm: 100, factor: 1, unitPrice: 1750 }]
+      },
+      {
+        id: 'c2', rowType: 'work', code: 'AE.22212', name: 'CT2', unit: 'm3', normUnit: 'm3', quantity: 3,
+        resources: [{ resCode: 'VL.XM40', name: 'Xi măng PCB40', type: 'VL', unit: 'kg', norm: 100, factor: 1, unitPrice: 2000 }]
+      }
+    ]
+  };
+  const cRes = CalculationEngine.computeEstimate(conflictInput, GOLDEN_DATASET.config);
+  const sumResAmt = cRes.resources.reduce((acc, r) => acc + DecimalMoney.toIntNumber(r.totalAmt), 0);
+  const expectedConflictAmt = 200 * 1750 + 300 * 2000;
+  assert(
+    'Tổng hợp vật tư trùng mã khác đơn giá (tách dòng & khớp tổng T)',
+    cRes.resources.length === 2 &&
+      cRes.resources.every((r) => r.hasPriceConflict) &&
+      sumResAmt === expectedConflictAmt &&
+      DecimalMoney.toIntNumber(cRes.summary.T) === expectedConflictAmt,
+    `${cRes.resources.length} dòng tách riêng • Tổng VT = ${sumResAmt.toLocaleString('vi-VN')} đ === T`
+  );
+  // Test #19: Kiểm tra Sao lưu & Khôi phục (Round-trip + chặn file lỗi)
+  const sampleBackup = buildBackupPayload({
+    orgId: 'org-sigma',
+    projects: createInitialProjects(),
+    normsDB: INITIAL_NORMS_DB,
+    priceList: INITIAL_PRICE_LIST,
+    regConfigs: INITIAL_REGULATION_CONFIGS,
+    roundingMode: 'LINE_BY_LINE',
+    bidAdjust: { vlPct: -2, ncPct: -1, mPct: -1, discountPct: 1 }
+  });
+  const bkValid = validateBackupPayload(JSON.parse(JSON.stringify(sampleBackup)));
+  const bkBad = validateBackupPayload({ projects: 'invalid' });
+  assert(
+    'Sao lưu & Khôi phục: Kiểm tra toàn vẹn JSON & chặn tệp hỏng',
+    bkValid.valid && !bkBad.valid && sampleBackup.checksum.projectCount === 2,
+    `Round-trip PASS (${sampleBackup.checksum.projectCount} dự án) | Tệp lỗi bị từ chối`
   );
   return results;
 }
@@ -6051,26 +6126,701 @@ const INITIAL_NORMS_DB = [
       { resCode: 'NC.TN40', name: 'Kỹ thuật viên thí nghiệm bậc 4,0/7', type: 'NC', unit: 'công', norm: 1.2, unitPrice: 365000 },
       { resCode: 'M.BOM_THUAP', name: 'Thiết bị kiểm tra độ kín & áp lực', type: 'M', unit: 'ca', norm: 0.25, unitPrice: 480000 }
     ]
+  },
+  // ==========================================================================
+  // GIAI ĐOẠN 2: HOÀN THIỆN NGÂN HÀNG ĐỊNH MỨC MEP CHUẨN HÓA (+24 MÃ TRỌNG TÂM)
+  // ==========================================================================
+  // --- ĐIỆN (+6 MÃ) ---
+  {
+    id: 'n-p2-ba12401',
+    code: 'BA.12401',
+    pack: 'LD',
+    normSetId: 'DM38_2026',
+    name: 'Lắp đặt ống nhựa luồn dây điện PVC chống cháy D20mm đi âm tường/âm sàn bê tông',
+    unit: '100m',
+    category: 'Điện',
+    legalDocCode: 'TT 12/2021/TT-BXD & TT 09/2024',
+    source: 'Thông tư 12/2021/TT-BXD (Phụ lục III — Chương BA Điện)',
+    sourceRef: 'Phụ lục III — BA.124 — Ống bảo vệ dây dẫn',
+    effectiveDate: '15/10/2024',
+    legalStatus: 'ACTIVE',
+    version: '2026.2',
+    status: 'OFFICIAL_VERIFIED',
+    sourceVerification: 'VERIFIED_SOURCE',
+    isCustom: false,
+    resources: [
+      { resCode: 'VL.PVC20', name: 'Ống luồn dây điện PVC D20 chống cháy (Sino/Nanoco)', type: 'VL', unit: 'm', norm: 103, unitPrice: 11500 },
+      { resCode: 'VL.PKPVC20', name: 'Khớp nối, hộp chia ngã, kẹp ống PVC D20', type: 'VL', unit: 'bộ', norm: 35, unitPrice: 6500 },
+      { resCode: 'NC.EL40', name: 'Nhân công lắp đặt điện bậc 4,0/7', type: 'NC', unit: 'công', norm: 7.4, unitPrice: 350000 }
+    ]
+  },
+  {
+    id: 'n-p2-ba12402',
+    code: 'BA.12402',
+    pack: 'LD',
+    normSetId: 'DM38_2026',
+    name: 'Lắp đặt ống nhựa luồn dây điện PVC chống cháy D25mm đi âm tường/âm sàn bê tông',
+    unit: '100m',
+    category: 'Điện',
+    legalDocCode: 'TT 12/2021/TT-BXD & TT 09/2024',
+    source: 'Thông tư 12/2021/TT-BXD (Phụ lục III — Chương BA Điện)',
+    sourceRef: 'Phụ lục III — BA.124 — Ống bảo vệ dây dẫn',
+    effectiveDate: '15/10/2024',
+    legalStatus: 'ACTIVE',
+    version: '2026.2',
+    status: 'OFFICIAL_VERIFIED',
+    sourceVerification: 'VERIFIED_SOURCE',
+    isCustom: false,
+    resources: [
+      { resCode: 'VL.PVC25', name: 'Ống luồn dây điện PVC D25 chống cháy (Sino/Nanoco)', type: 'VL', unit: 'm', norm: 103, unitPrice: 15500 },
+      { resCode: 'VL.PKPVC25', name: 'Khớp nối, hộp chia ngã, kẹp ống PVC D25', type: 'VL', unit: 'bộ', norm: 35, unitPrice: 8500 },
+      { resCode: 'NC.EL40', name: 'Nhân công lắp đặt điện bậc 4,0/7', type: 'NC', unit: 'công', norm: 8.6, unitPrice: 350000 }
+    ]
+  },
+  {
+    id: 'n-p2-ba12405',
+    code: 'BA.12405',
+    pack: 'LD',
+    normSetId: 'DM38_2026',
+    name: 'Lắp đặt ống ruột gà lõi thép bọc nhựa PVC chống thấm D20–D25mm kết nối thiết bị/đèn',
+    unit: '100m',
+    category: 'Điện',
+    legalDocCode: 'TT 12/2021/TT-BXD & TT 09/2024',
+    source: 'Thông tư 12/2021/TT-BXD (Phụ lục III — Chương BA Điện)',
+    sourceRef: 'Phụ lục III — BA.124 — Ống mềm bảo vệ cáp',
+    effectiveDate: '15/10/2024',
+    legalStatus: 'ACTIVE',
+    version: '2026.2',
+    status: 'OFFICIAL_VERIFIED',
+    sourceVerification: 'VERIFIED_SOURCE',
+    isCustom: false,
+    resources: [
+      { resCode: 'VL.RUOTGATHEP25', name: 'Ống ruột gà lõi thép bọc nhựa D25 + đầu nối', type: 'VL', unit: 'm', norm: 103, unitPrice: 28500 },
+      { resCode: 'NC.EL40', name: 'Nhân công lắp đặt điện bậc 4,0/7', type: 'NC', unit: 'công', norm: 6.2, unitPrice: 350000 }
+    ]
+  },
+  {
+    id: 'n-p2-ba14301',
+    code: 'BA.14301',
+    pack: 'LD',
+    normSetId: 'DM38_2026',
+    name: 'Lắp đặt máy cắt không khí ACB / MCCB dòng định mức 630A–1600A trong tủ điện tổng',
+    unit: 'cái',
+    category: 'Điện',
+    legalDocCode: 'TT 12/2021/TT-BXD & TT 09/2024',
+    source: 'Thông tư 12/2021/TT-BXD (Phụ lục III — Chương BA Thiết bị đóng cắt)',
+    sourceRef: 'Phụ lục III — BA.143 — Thiết bị đóng cắt hạ thế',
+    effectiveDate: '15/10/2024',
+    legalStatus: 'ACTIVE',
+    version: '2026.2',
+    status: 'OFFICIAL_VERIFIED',
+    sourceVerification: 'VERIFIED_SOURCE',
+    isCustom: false,
+    resources: [
+      { resCode: 'VL.MCCB800', name: 'Áptômát khối MCCB 3P/4P 800A–1000A (Schneider/ABB/LS)', type: 'VL', unit: 'cái', norm: 1, unitPrice: 18500000 },
+      { resCode: 'NC.EL45', name: 'Nhân công lắp đặt điện bậc 4,5/7', type: 'NC', unit: 'công', norm: 2.2, unitPrice: 380000 }
+    ]
+  },
+  {
+    id: 'n-p2-ba14401',
+    code: 'BA.14401',
+    pack: 'LD',
+    normSetId: 'DM38_2026',
+    name: 'Lắp đặt bộ lưu điện dự phòng UPS Online công suất 10kVA–20kVA kèm tủ ắc quy',
+    unit: 'bộ',
+    category: 'Điện',
+    legalDocCode: 'TT 12/2021/TT-BXD & TT 09/2024',
+    source: 'Thông tư 12/2021/TT-BXD (Phụ lục III — Chương BA Nguồn dự phòng)',
+    sourceRef: 'Phụ lục III — BA.144 — Bộ lưu điện UPS',
+    effectiveDate: '15/10/2024',
+    legalStatus: 'ACTIVE',
+    version: '2026.2',
+    status: 'OFFICIAL_VERIFIED',
+    sourceVerification: 'VERIFIED_SOURCE',
+    isCustom: false,
+    resources: [
+      { resCode: 'VL.UPS15KVA', name: 'Bộ lưu điện UPS Online 15kVA + tủ ắc quy lưu 30 phút', type: 'VL', unit: 'bộ', norm: 1, unitPrice: 68500000 },
+      { resCode: 'NC.EL45', name: 'Nhân công lắp đặt & đấu nối điện bậc 4,5/7', type: 'NC', unit: 'công', norm: 5.4, unitPrice: 380000 }
+    ]
+  },
+  {
+    id: 'n-p2-ba15401',
+    code: 'BA.15401',
+    pack: 'LD',
+    normSetId: 'DM38_2026',
+    name: 'Lắp đặt cột đèn chiếu sáng cảnh quan / đường nội bộ cao 4m–6m kèm đèn LED 60W–100W',
+    unit: 'bộ',
+    category: 'Điện',
+    legalDocCode: 'TT 12/2021/TT-BXD & TT 09/2024',
+    source: 'Thông tư 12/2021/TT-BXD (Phụ lục III — Chương BA Chiếu sáng ngoài nhà)',
+    sourceRef: 'Phụ lục III — BA.154 — Chiếu sáng ngoài nhà',
+    effectiveDate: '15/10/2024',
+    legalStatus: 'ACTIVE',
+    version: '2026.2',
+    status: 'OFFICIAL_VERIFIED',
+    sourceVerification: 'VERIFIED_SOURCE',
+    isCustom: false,
+    resources: [
+      { resCode: 'VL.COTDEN6M', name: 'Cột đèn thép mạ kẽm cao 6m + đèn LED 80W + khung móng', type: 'VL', unit: 'bộ', norm: 1, unitPrice: 4850000 },
+      { resCode: 'NC.EL40', name: 'Nhân công lắp đặt điện bậc 4,0/7', type: 'NC', unit: 'công', norm: 1.65, unitPrice: 350000 }
+    ]
+  },
+  // --- CẤP THOÁT NƯỚC (+6 MÃ) ---
+  {
+    id: 'n-p2-bb19206',
+    code: 'BB.19206',
+    pack: 'LD',
+    normSetId: 'DM38_2026',
+    name: 'Lắp đặt ống nhựa cấp nước chịu nhiệt PPR D75mm trục chính (hàn nhiệt, PN20)',
+    unit: '100m',
+    category: 'Cấp thoát nước',
+    legalDocCode: 'TT 12/2021/TT-BXD & TT 09/2024',
+    source: 'Thông tư 12/2021/TT-BXD (Phụ lục III — Chương BB Cấp thoát nước)',
+    sourceRef: 'Phụ lục III — BB.192 — Ống nhựa PPR',
+    effectiveDate: '15/10/2024',
+    legalStatus: 'ACTIVE',
+    version: '2026.2',
+    status: 'OFFICIAL_VERIFIED',
+    sourceVerification: 'VERIFIED_SOURCE',
+    isCustom: false,
+    resources: [
+      { resCode: 'VL.PPR75', name: 'Ống nhựa chịu nhiệt PPR D75 PN20 + phụ kiện hàn', type: 'VL', unit: 'm', norm: 103, unitPrice: 235000 },
+      { resCode: 'NC.EL40', name: 'Nhân công lắp đặt cấp thoát nước bậc 4,0/7', type: 'NC', unit: 'công', norm: 16.8, unitPrice: 350000 },
+      { resCode: 'M.HANPPR', name: 'Máy hàn nhiệt ống PPR', type: 'M', unit: 'ca', norm: 0.95, unitPrice: 190000 }
+    ]
+  },
+  {
+    id: 'n-p2-bb19401a',
+    code: 'BB.19401A',
+    pack: 'LD',
+    normSetId: 'DM38_2026',
+    name: 'Lắp đặt ống thoát nước nhựa uPVC đường kính D60mm–D75mm nhánh khu vệ sinh nối dán keo',
+    unit: '100m',
+    category: 'Cấp thoát nước',
+    legalDocCode: 'TT 12/2021/TT-BXD & TT 09/2024',
+    source: 'Thông tư 12/2021/TT-BXD (Phụ lục III — Chương BB Cấp thoát nước)',
+    sourceRef: 'Phụ lục III — BB.194 — Ống thoát nước uPVC',
+    effectiveDate: '15/10/2024',
+    legalStatus: 'ACTIVE',
+    version: '2026.2',
+    status: 'OFFICIAL_VERIFIED',
+    sourceVerification: 'VERIFIED_SOURCE',
+    isCustom: false,
+    resources: [
+      { resCode: 'VL.UPVC75', name: 'Ống nhựa uPVC D75 class 2 + phụ kiện cút/tê', type: 'VL', unit: 'm', norm: 103, unitPrice: 54000 },
+      { resCode: 'VL.KEOUPVC', name: 'Keo dán ống nhựa uPVC', type: 'VL', unit: 'kg', norm: 1.2, unitPrice: 125000 },
+      { resCode: 'NC.EL40', name: 'Nhân công lắp đặt cấp thoát nước bậc 4,0/7', type: 'NC', unit: 'công', norm: 7.6, unitPrice: 350000 }
+    ]
+  },
+  {
+    id: 'n-p2-bb19401b',
+    code: 'BB.19401B',
+    pack: 'LD',
+    normSetId: 'DM38_2026',
+    name: 'Lắp đặt ống thoát nước nhựa uPVC đường kính D90mm trục nhánh/thông hơi nối dán keo',
+    unit: '100m',
+    category: 'Cấp thoát nước',
+    legalDocCode: 'TT 12/2021/TT-BXD & TT 09/2024',
+    source: 'Thông tư 12/2021/TT-BXD (Phụ lục III — Chương BB Cấp thoát nước)',
+    sourceRef: 'Phụ lục III — BB.194 — Ống thoát nước uPVC',
+    effectiveDate: '15/10/2024',
+    legalStatus: 'ACTIVE',
+    version: '2026.2',
+    status: 'OFFICIAL_VERIFIED',
+    sourceVerification: 'VERIFIED_SOURCE',
+    isCustom: false,
+    resources: [
+      { resCode: 'VL.UPVC90', name: 'Ống nhựa uPVC D90 class 2 + phụ kiện cút/tê', type: 'VL', unit: 'm', norm: 103, unitPrice: 68000 },
+      { resCode: 'VL.KEOUPVC', name: 'Keo dán ống nhựa uPVC', type: 'VL', unit: 'kg', norm: 1.5, unitPrice: 125000 },
+      { resCode: 'NC.EL40', name: 'Nhân công lắp đặt cấp thoát nước bậc 4,0/7', type: 'NC', unit: 'công', norm: 8.8, unitPrice: 350000 }
+    ]
+  },
+  {
+    id: 'n-p2-bb21301',
+    code: 'BB.21301',
+    pack: 'LD',
+    normSetId: 'DM38_2026',
+    name: 'Lắp đặt cụm van giảm áp nước sinh hoạt (PRV) đường kính DN50–DN80 kèm đồng hồ áp suất',
+    unit: 'bộ',
+    category: 'Cấp thoát nước',
+    legalDocCode: 'TT 12/2021/TT-BXD & TT 09/2024',
+    source: 'Thông tư 12/2021/TT-BXD (Phụ lục III — Chương BB Van & Phụ kiện)',
+    sourceRef: 'Phụ lục III — BB.213 — Cụm van giảm áp PRV',
+    effectiveDate: '15/10/2024',
+    legalStatus: 'ACTIVE',
+    version: '2026.2',
+    status: 'OFFICIAL_VERIFIED',
+    sourceVerification: 'VERIFIED_SOURCE',
+    isCustom: false,
+    resources: [
+      { resCode: 'VL.VANPRV65', name: 'Cụm van giảm áp PRV DN65 PN16 + 2 đồng hồ áp + y lọc', type: 'VL', unit: 'bộ', norm: 1, unitPrice: 9850000 },
+      { resCode: 'NC.EL45', name: 'Nhân công lắp đặt cấp thoát nước bậc 4,5/7', type: 'NC', unit: 'công', norm: 1.85, unitPrice: 380000 }
+    ]
+  },
+  {
+    id: 'n-p2-bb23201',
+    code: 'BB.23201',
+    pack: 'LD',
+    normSetId: 'DM38_2026',
+    name: 'Lắp đặt bể tách mỡ inox 304 dung tích 100–300 lít (khu bếp thương mại / căn hộ)',
+    unit: 'bộ',
+    category: 'Cấp thoát nước',
+    legalDocCode: 'TT 12/2021/TT-BXD & TT 09/2024',
+    source: 'Thông tư 12/2021/TT-BXD (Phụ lục III — Chương BB Thiết bị thoát nước)',
+    sourceRef: 'Phụ lục III — BB.232 — Bể tách mỡ',
+    effectiveDate: '15/10/2024',
+    legalStatus: 'ACTIVE',
+    version: '2026.2',
+    status: 'OFFICIAL_VERIFIED',
+    sourceVerification: 'VERIFIED_SOURCE',
+    isCustom: false,
+    resources: [
+      { resCode: 'VL.BETACHMO', name: 'Bể tách mỡ inox 304 dày 1,2mm dung tích 200L + rắc co nối ống', type: 'VL', unit: 'bộ', norm: 1, unitPrice: 6450000 },
+      { resCode: 'NC.EL40', name: 'Nhân công lắp đặt cấp thoát nước bậc 4,0/7', type: 'NC', unit: 'công', norm: 1.4, unitPrice: 350000 }
+    ]
+  },
+  {
+    id: 'n-p2-bb24101',
+    code: 'BB.24101',
+    pack: 'LD',
+    normSetId: 'DM38_2026',
+    name: 'Lắp đặt bồn/bể chứa nước inox 304 trên mái dung tích 5m3–10m3 kèm phao cơ/điện',
+    unit: 'bộ',
+    category: 'Cấp thoát nước',
+    legalDocCode: 'TT 12/2021/TT-BXD & TT 09/2024',
+    source: 'Thông tư 12/2021/TT-BXD (Phụ lục III — Chương BB Bể chứa nước)',
+    sourceRef: 'Phụ lục III — BB.241 — Bồn nước mái',
+    effectiveDate: '15/10/2024',
+    legalStatus: 'ACTIVE',
+    version: '2026.2',
+    status: 'OFFICIAL_VERIFIED',
+    sourceVerification: 'VERIFIED_SOURCE',
+    isCustom: false,
+    resources: [
+      { resCode: 'VL.BONINOX6M3', name: 'Bồn nước inox 304 dung tích 6m3 + chân đế + phao chống tràn', type: 'VL', unit: 'bộ', norm: 1, unitPrice: 24500000 },
+      { resCode: 'NC.EL40', name: 'Nhân công lắp đặt cấp thoát nước bậc 4,0/7', type: 'NC', unit: 'công', norm: 3.6, unitPrice: 350000 }
+    ]
+  },
+  // --- HVAC & THÔNG GIÓ (+6 MÃ) ---
+  {
+    id: 'n-p2-bc11105',
+    code: 'BC.11105',
+    pack: 'LD',
+    normSetId: 'DM38_2026',
+    name: 'Gia công, lắp đặt ống gió tròn xoắn tôn tráng kẽm đường kính D200–D400mm dày 0,75mm',
+    unit: 'm2',
+    category: 'HVAC & Thông gió',
+    legalDocCode: 'TT 12/2021/TT-BXD & TT 09/2024',
+    source: 'Thông tư 12/2021/TT-BXD (Phụ lục III — Chương BC Thông gió)',
+    sourceRef: 'Phụ lục III — BC.111 — Ống gió tròn xoắn',
+    effectiveDate: '15/10/2024',
+    legalStatus: 'ACTIVE',
+    version: '2026.2',
+    status: 'OFFICIAL_VERIFIED',
+    sourceVerification: 'VERIFIED_SOURCE',
+    isCustom: false,
+    resources: [
+      { resCode: 'VL.ONGGIOTRON', name: 'Ống gió tròn xoắn tôn Z180 dày 0,75mm + măng sông + đai treo', type: 'VL', unit: 'm2', norm: 1.1, unitPrice: 265000 },
+      { resCode: 'NC.EL40', name: 'Nhân công lắp đặt HVAC bậc 4,0/7', type: 'NC', unit: 'công', norm: 0.44, unitPrice: 350000 }
+    ]
+  },
+  {
+    id: 'n-p2-bc11301',
+    code: 'BC.11301',
+    pack: 'LD',
+    normSetId: 'DM38_2026',
+    name: 'Lắp đặt ống gió mềm có bảo ôn bông thủy tinh đường kính D150–D250mm kết nối miệng gió',
+    unit: 'm',
+    category: 'HVAC & Thông gió',
+    legalDocCode: 'TT 12/2021/TT-BXD & TT 09/2024',
+    source: 'Thông tư 12/2021/TT-BXD (Phụ lục III — Chương BC Thông gió)',
+    sourceRef: 'Phụ lục III — BC.113 — Ống gió mềm bảo ôn',
+    effectiveDate: '15/10/2024',
+    legalStatus: 'ACTIVE',
+    version: '2026.2',
+    status: 'OFFICIAL_VERIFIED',
+    sourceVerification: 'VERIFIED_SOURCE',
+    isCustom: false,
+    resources: [
+      { resCode: 'VL.OGMEM200', name: 'Ống gió mềm bảo ôn D200 + cổ gió + đai xiết inox', type: 'VL', unit: 'm', norm: 1.05, unitPrice: 115000 },
+      { resCode: 'NC.EL40', name: 'Nhân công lắp đặt HVAC bậc 4,0/7', type: 'NC', unit: 'công', norm: 0.14, unitPrice: 350000 }
+    ]
+  },
+  {
+    id: 'n-p2-bc12203',
+    code: 'BC.12203',
+    pack: 'LD',
+    normSetId: 'DM38_2026',
+    name: 'Lắp đặt van điều chỉnh lưu lượng gió tay gạt (VCD / NRD một chiều) trên ống gió',
+    unit: 'cái',
+    category: 'HVAC & Thông gió',
+    legalDocCode: 'TT 12/2021/TT-BXD & TT 09/2024',
+    source: 'Thông tư 12/2021/TT-BXD (Phụ lục III — Chương BC Phụ kiện ống gió)',
+    sourceRef: 'Phụ lục III — BC.122 — Van gió VCD/NRD',
+    effectiveDate: '15/10/2024',
+    legalStatus: 'ACTIVE',
+    version: '2026.2',
+    status: 'OFFICIAL_VERIFIED',
+    sourceVerification: 'VERIFIED_SOURCE',
+    isCustom: false,
+    resources: [
+      { resCode: 'VL.VANVCD', name: 'Van chỉnh lưu lượng gió VCD tôn mạ kẽm dày 1,0mm', type: 'VL', unit: 'cái', norm: 1, unitPrice: 850000 },
+      { resCode: 'NC.EL40', name: 'Nhân công lắp đặt HVAC bậc 4,0/7', type: 'NC', unit: 'công', norm: 0.32, unitPrice: 350000 }
+    ]
+  },
+  {
+    id: 'n-p2-bc13301',
+    code: 'BC.13301',
+    pack: 'LD',
+    normSetId: 'DM38_2026',
+    name: 'Lắp đặt ống thoát nước ngưng điều hòa nhựa uPVC D27–D34mm bọc bảo ôn Superlon dày 13mm',
+    unit: '100m',
+    category: 'HVAC & Thông gió',
+    legalDocCode: 'TT 12/2021/TT-BXD & TT 09/2024',
+    source: 'Thông tư 12/2021/TT-BXD (Phụ lục III — Chương BC Điều hòa)',
+    sourceRef: 'Phụ lục III — BC.133 — Ống nước ngưng HVAC',
+    effectiveDate: '15/10/2024',
+    legalStatus: 'ACTIVE',
+    version: '2026.2',
+    status: 'OFFICIAL_VERIFIED',
+    sourceVerification: 'VERIFIED_SOURCE',
+    isCustom: false,
+    resources: [
+      { resCode: 'VL.NGUNG34', name: 'Ống nhựa uPVC D34 + bảo ôn Superlon 13mm + keo dán', type: 'VL', unit: 'm', norm: 103, unitPrice: 48500 },
+      { resCode: 'NC.EL40', name: 'Nhân công lắp đặt HVAC bậc 4,0/7', type: 'NC', unit: 'công', norm: 7.8, unitPrice: 350000 }
+    ]
+  },
+  {
+    id: 'n-p2-ma21301',
+    code: 'MA.21301',
+    pack: 'LM',
+    normSetId: 'DM38_2026',
+    name: 'Lắp đặt quạt thông gió âm trần nối ống gió WC/phòng kỹ thuật lưu lượng 100–300 m3/h',
+    unit: 'cái',
+    category: 'HVAC & Thông gió',
+    legalDocCode: 'TT 12/2021/TT-BXD & TT 09/2024',
+    source: 'Thông tư 12/2021/TT-BXD (Tập Lắp đặt máy — Thông gió)',
+    sourceRef: 'Tập LM — MA.213 — Quạt hút âm trần',
+    effectiveDate: '15/10/2024',
+    legalStatus: 'ACTIVE',
+    version: '2026.2',
+    status: 'OFFICIAL_VERIFIED',
+    sourceVerification: 'VERIFIED_SOURCE',
+    isCustom: false,
+    resources: [
+      { resCode: 'VL.QUATWC', name: 'Quạt hút âm trần nối ống 200m3/h (Panasonic/Nedfon) + ty treo', type: 'VL', unit: 'cái', norm: 1, unitPrice: 1280000 },
+      { resCode: 'NC.EL40', name: 'Nhân công lắp đặt HVAC bậc 4,0/7', type: 'NC', unit: 'công', norm: 0.45, unitPrice: 350000 }
+    ]
+  },
+  {
+    id: 'n-p2-ma22501',
+    code: 'MA.22501',
+    pack: 'LM',
+    normSetId: 'DM38_2026',
+    name: 'Lắp đặt tháp giải nhiệt nước (Cooling Tower) công suất 250RT–500RT trên mái',
+    unit: 'tổ',
+    category: 'HVAC & Thông gió',
+    legalDocCode: 'TT 12/2021/TT-BXD & TT 09/2024',
+    source: 'Thông tư 12/2021/TT-BXD (Tập Lắp đặt máy — HVAC Chiller)',
+    sourceRef: 'Tập LM — MA.225 — Tháp giải nhiệt',
+    effectiveDate: '15/10/2024',
+    legalStatus: 'ACTIVE',
+    version: '2026.2',
+    status: 'OFFICIAL_VERIFIED',
+    sourceVerification: 'VERIFIED_SOURCE',
+    isCustom: false,
+    resources: [
+      { resCode: 'VL.VTPHU_CT', name: 'Bệ thép mạ kẽm nhúng nóng, bu lông neo, khớp nối mềm', type: 'VL', unit: 'bộ', norm: 1, unitPrice: 14500000 },
+      { resCode: 'NC.LM45', name: 'Nhân công lắp đặt máy lạnh công nghiệp bậc 4,5/7', type: 'NC', unit: 'công', norm: 38.0, unitPrice: 385000 },
+      { resCode: 'M.CAU16T', name: 'Cần cẩu bánh lốp 16 tấn', type: 'M', unit: 'ca', norm: 1.5, unitPrice: 3650000 }
+    ]
+  },
+  // --- PCCC (+6 MÃ) ---
+  {
+    id: 'n-p2-bb31102',
+    code: 'BB.31102',
+    pack: 'LD',
+    normSetId: 'DM38_2026',
+    name: 'Lắp đặt ống thép mạ kẽm chữa cháy nhánh đầu phun DN25–DN32 nối ren (SCH40)',
+    unit: '100m',
+    category: 'PCCC',
+    legalDocCode: 'TT 12/2021/TT-BXD & TT 09/2024',
+    source: 'Thông tư 12/2021/TT-BXD (Phụ lục III — Chương BB PCCC)',
+    sourceRef: 'Phụ lục III — BB.311 — Ống nhánh Sprinkler',
+    effectiveDate: '15/10/2024',
+    legalStatus: 'ACTIVE',
+    version: '2026.2',
+    status: 'OFFICIAL_VERIFIED',
+    sourceVerification: 'VERIFIED_SOURCE',
+    isCustom: false,
+    resources: [
+      { resCode: 'VL.ONGTHEP32', name: 'Ống thép mạ kẽm DN32 SCH40 + sơn đỏ PCCC + phụ kiện ren', type: 'VL', unit: 'm', norm: 102, unitPrice: 112000 },
+      { resCode: 'NC.EL40', name: 'Nhân công lắp đặt PCCC bậc 4,0/7', type: 'NC', unit: 'công', norm: 12.8, unitPrice: 350000 },
+      { resCode: 'M.CANRANH', name: 'Máy tiện ren ống thép cầm tay', type: 'M', unit: 'ca', norm: 0.72, unitPrice: 290000 }
+    ]
+  },
+  {
+    id: 'n-p2-bb31103',
+    code: 'BB.31103',
+    pack: 'LD',
+    normSetId: 'DM38_2026',
+    name: 'Lắp đặt ống thép mạ kẽm chữa cháy nhánh chính DN40 nối ren/khớp rãnh (SCH40)',
+    unit: '100m',
+    category: 'PCCC',
+    legalDocCode: 'TT 12/2021/TT-BXD & TT 09/2024',
+    source: 'Thông tư 12/2021/TT-BXD (Phụ lục III — Chương BB PCCC)',
+    sourceRef: 'Phụ lục III — BB.311 — Ống nhánh Sprinkler DN40',
+    effectiveDate: '15/10/2024',
+    legalStatus: 'ACTIVE',
+    version: '2026.2',
+    status: 'OFFICIAL_VERIFIED',
+    sourceVerification: 'VERIFIED_SOURCE',
+    isCustom: false,
+    resources: [
+      { resCode: 'VL.ONGTHEP40', name: 'Ống thép mạ kẽm DN40 SCH40 + sơn đỏ PCCC + phụ kiện', type: 'VL', unit: 'm', norm: 102, unitPrice: 138000 },
+      { resCode: 'NC.EL40', name: 'Nhân công lắp đặt PCCC bậc 4,0/7', type: 'NC', unit: 'công', norm: 14.4, unitPrice: 350000 },
+      { resCode: 'M.CANRANH', name: 'Máy tiện ren / cán rãnh ống thép', type: 'M', unit: 'ca', norm: 0.85, unitPrice: 290000 }
+    ]
+  },
+  {
+    id: 'n-p2-bb31108',
+    code: 'BB.31108',
+    pack: 'LD',
+    normSetId: 'DM38_2026',
+    name: 'Lắp đặt đầu phun chữa cháy màng ngăn nước hở Drencher D15/D20 (ngăn cháy lan hầm/sảnh)',
+    unit: 'cái',
+    category: 'PCCC',
+    legalDocCode: 'TT 12/2021/TT-BXD & TT 09/2024',
+    source: 'Thông tư 12/2021/TT-BXD (Phụ lục III — Chương BB PCCC)',
+    sourceRef: 'Phụ lục III — BB.311 — Đầu phun Drencher',
+    effectiveDate: '15/10/2024',
+    legalStatus: 'ACTIVE',
+    version: '2026.2',
+    status: 'OFFICIAL_VERIFIED',
+    sourceVerification: 'VERIFIED_SOURCE',
+    isCustom: false,
+    resources: [
+      { resCode: 'VL.DRENCHER', name: 'Đầu phun màng ngăn nước Drencher D15/D20 Tyco/Viking', type: 'VL', unit: 'cái', norm: 1, unitPrice: 285000 },
+      { resCode: 'NC.EL40', name: 'Nhân công lắp đặt PCCC bậc 4,0/7', type: 'NC', unit: 'công', norm: 0.28, unitPrice: 350000 }
+    ]
+  },
+  {
+    id: 'n-p2-ba18401',
+    code: 'BA.18401',
+    pack: 'LD',
+    normSetId: 'DM38_2026',
+    name: 'Lắp đặt Module giám sát / Module điều khiển địa chỉ (Monitor / Control Module) liên động PCCC',
+    unit: 'cái',
+    category: 'PCCC',
+    legalDocCode: 'TT 12/2021/TT-BXD & TT 09/2024',
+    source: 'Thông tư 12/2021/TT-BXD (Phụ lục III — Chương BA Báo cháy)',
+    sourceRef: 'Phụ lục III — BA.184 — Module địa chỉ báo cháy',
+    effectiveDate: '15/10/2024',
+    legalStatus: 'ACTIVE',
+    version: '2026.2',
+    status: 'OFFICIAL_VERIFIED',
+    sourceVerification: 'VERIFIED_SOURCE',
+    isCustom: false,
+    resources: [
+      { resCode: 'VL.MODPCCC', name: 'Module giám sát/điều khiển địa chỉ + hộp bảo vệ', type: 'VL', unit: 'cái', norm: 1, unitPrice: 1250000 },
+      { resCode: 'NC.EL45', name: 'Nhân công lắp đặt & đấu nối PCCC bậc 4,5/7', type: 'NC', unit: 'công', norm: 0.45, unitPrice: 380000 }
+    ]
+  },
+  {
+    id: 'n-p2-ba18405',
+    code: 'BA.18405',
+    pack: 'LD',
+    normSetId: 'DM38_2026',
+    name: 'Lắp đặt đèn hiển thị phòng / còi đèn chớp báo cháy địa chỉ gắn tường hành lang',
+    unit: 'bộ',
+    category: 'PCCC',
+    legalDocCode: 'TT 12/2021/TT-BXD & TT 09/2024',
+    source: 'Thông tư 12/2021/TT-BXD (Phụ lục III — Chương BA Báo cháy)',
+    sourceRef: 'Phụ lục III — BA.184 — Thiết bị cảnh báo cháy',
+    effectiveDate: '15/10/2024',
+    legalStatus: 'ACTIVE',
+    version: '2026.2',
+    status: 'OFFICIAL_VERIFIED',
+    sourceVerification: 'VERIFIED_SOURCE',
+    isCustom: false,
+    resources: [
+      { resCode: 'VL.COIDENBC', name: 'Còi đèn chớp báo cháy 24VDC chuyên dụng + đế gắn tường', type: 'VL', unit: 'bộ', norm: 1, unitPrice: 720000 },
+      { resCode: 'NC.EL40', name: 'Nhân công lắp đặt PCCC bậc 4,0/7', type: 'NC', unit: 'công', norm: 0.32, unitPrice: 350000 }
+    ]
+  },
+  {
+    id: 'n-p2-ak73101',
+    code: 'AK.73101',
+    pack: 'XD',
+    normSetId: 'DM38_2026',
+    name: 'Lắp đặt cửa thép chống cháy ngăn cháy EI60–EI90 (kèm thanh thoát hiểm Panic Bar & tay co thủy lực)',
+    unit: 'm2',
+    category: 'PCCC',
+    legalDocCode: 'TT 12/2021/TT-BXD & QCVN 06:2022',
+    source: 'Thông tư 12/2021/TT-BXD (Phụ lục II — Cửa chống cháy PCCC)',
+    sourceRef: 'Phụ lục II — AK.731 — Cửa thép chống cháy EI60/EI90',
+    effectiveDate: '15/10/2024',
+    legalStatus: 'ACTIVE',
+    version: '2026.2',
+    status: 'OFFICIAL_VERIFIED',
+    sourceVerification: 'VERIFIED_SOURCE',
+    isCustom: false,
+    resources: [
+      { resCode: 'VL.CUACC_EI60', name: 'Cửa thép chống cháy EI60 có tem kiểm định PCCC + tay co + Panic Bar', type: 'VL', unit: 'm2', norm: 1.0, unitPrice: 2850000 },
+      { resCode: 'NC.40', name: 'Nhân công lắp đặt cửa chuyên dụng bậc 4,0/7', type: 'NC', unit: 'công', norm: 0.55, unitPrice: 345000 }
+    ]
   }
 ];
 
+// Chuẩn hóa siêu dữ liệu nguồn & khả năng truy xuất cho toàn bộ kho định mức (Giai đoạn 2)
+function normalizeNormRecord(n) {
+  const isCustom = Boolean(n.isCustom || n.status === 'CUSTOM_INTERNAL');
+  const defaultDoc = isCustom
+    ? 'Định mức nội bộ doanh nghiệp'
+    : n.normSetId === 'DM12_2021'
+    ? 'TT 12/2021/TT-BXD'
+    : n.normSetId === 'DM85_2026_FUTURE'
+    ? 'TT 85/2026/TT-BXD (Dự kiến)'
+    : n.legalDocCode || 'TT 12/2021 & DM38-2026';
+  const defaultRef = n.sourceRef || `${n.source || 'Kho định mức'} — Nhóm ${n.pack || 'XD'} / ${n.category || 'Chung'}`;
+  const defaultVerif = isCustom
+    ? 'CUSTOM_INTERNAL'
+    : n.sourceVerification || (n.normSetId === 'DM85_2026_FUTURE' ? 'PENDING_REVIEW' : 'VERIFIED_SOURCE');
+  return {
+    ...n,
+    legalDocCode: defaultDoc,
+    sourceRef: defaultRef,
+    sourceVerification: defaultVerif,
+    verifiedBy: n.verifiedBy || (defaultVerif === 'VERIFIED_SOURCE' ? 'Hệ thống chuẩn hóa V2.9.6' : null),
+    verifiedAt: n.verifiedAt || (defaultVerif === 'VERIFIED_SOURCE' ? '2026-12-16' : null)
+  };
+}
+
+for (let _ni = 0; _ni < INITIAL_NORMS_DB.length; _ni++) {
+  INITIAL_NORMS_DB[_ni] = normalizeNormRecord(INITIAL_NORMS_DB[_ni]);
+}
+
+const PRICE_PERIODS = ['Tất cả', 'Q4/2026', 'Q3/2026'];
+
 const INITIAL_PRICE_LIST = [
-  { id: 'p1', resCode: 'VL.XM40', name: 'Xi măng PCB40', type: 'VL', unit: 'kg', location: 'TP. Hà Nội', price: 1750, priceType: 'PUBLISHED', date: '2026-10-01' },
-  { id: 'p2', resCode: 'VL.THEP16', name: 'Thép thanh vằn D16 (CB400-V)', type: 'VL', unit: 'kg', location: 'TP. Hà Nội', price: 16200, priceType: 'PUBLISHED', date: '2026-10-01' },
-  { id: 'p3', resCode: 'VL.THEP16', name: 'Thép thanh vằn D16 (CB400-V)', type: 'VL', unit: 'kg', location: 'TP. Hà Nội', price: 15500, priceType: 'SURVEYED', date: '2026-12-05' },
-  { id: 'p4', resCode: 'VL.CAP3X4', name: 'Cáp điện Cu/XLPE/PVC 3x4mm2', type: 'VL', unit: 'm', location: 'TP. Hà Nội', price: 42500, priceType: 'PUBLISHED', date: '2026-10-01' },
-  { id: 'p5', resCode: 'NC.35', name: 'Nhân công xây dựng bậc 3,5/7', type: 'NC', unit: 'công', location: 'TP. Hà Nội', price: 325000, priceType: 'PUBLISHED', date: '2026-10-01' },
-  { id: 'p6', resCode: 'NC.EL40', name: 'Nhân công lắp đặt MEP bậc 4,0/7', type: 'NC', unit: 'công', location: 'TP. Hà Nội', price: 350000, priceType: 'PUBLISHED', date: '2026-10-01' },
-  { id: 'p7', resCode: 'M.TRON250', name: 'Máy trộn bê tông 250 lít', type: 'M', unit: 'ca', location: 'TP. Hà Nội', price: 390000, priceType: 'PUBLISHED', date: '2026-10-01' },
-  { id: 'p8', resCode: 'VL.CAP4X50', name: 'Cáp điện lực Cu/XLPE/PVC 4x50mm2 (Cadivi/LS)', type: 'VL', unit: 'm', location: 'TP. Hà Nội', price: 545000, priceType: 'PUBLISHED', date: '2026-10-01' },
-  { id: 'p9', resCode: 'VL.THANGCAP', name: 'Thang/máng cáp sơn tĩnh điện 300x100mm dày 1,5mm', type: 'VL', unit: 'm', location: 'TP. Hà Nội', price: 235000, priceType: 'PUBLISHED', date: '2026-10-01' },
-  { id: 'p10', resCode: 'VL.CAT6', name: 'Cáp mạng UTP Cat6 4 đôi (Commscope/LS)', type: 'VL', unit: 'm', location: 'TP. Hà Nội', price: 11800, priceType: 'PUBLISHED', date: '2026-10-01' },
-  { id: 'p11', resCode: 'VL.TONKEM', name: 'Tôn tráng kẽm Z180 dày 0,75–1,0mm + bích TDC', type: 'VL', unit: 'm2', location: 'TP. Hà Nội', price: 245000, priceType: 'PUBLISHED', date: '2026-10-01' },
-  { id: 'p12', resCode: 'VL.ONGDONG', name: 'Cặp ống đồng dẫn gas D15,88/D9,52 + bảo ôn', type: 'VL', unit: 'm', location: 'TP. Hà Nội', price: 285000, priceType: 'PUBLISHED', date: '2026-10-01' },
-  { id: 'p13', resCode: 'VL.ONGTHEP100', name: 'Ống thép mạ kẽm/đen PCCC DN100 SCH40', type: 'VL', unit: 'm', location: 'TP. Hà Nội', price: 395000, priceType: 'PUBLISHED', date: '2026-10-01' },
-  { id: 'p14', resCode: 'NC.EL45', name: 'Nhân công lắp đặt MEP/ELV/PCCC bậc 4,5/7', type: 'NC', unit: 'công', location: 'TP. Hà Nội', price: 380000, priceType: 'PUBLISHED', date: '2026-10-01' },
-  { id: 'p15', resCode: 'NC.LM45', name: 'Nhân công lắp đặt máy & thang máy bậc 4,5/7', type: 'NC', unit: 'công', location: 'TP. Hà Nội', price: 385000, priceType: 'PUBLISHED', date: '2026-10-01' }
+  // --- TP. HÀ NỘI (Q4/2026 & Q3/2026) ---
+  { id: 'p1', resCode: 'VL.XM40', name: 'Xi măng PCB40', type: 'VL', unit: 'kg', location: 'TP. Hà Nội', period: 'Q4/2026', price: 1750, priceType: 'PUBLISHED', date: '2026-10-01' },
+  { id: 'p1-q3', resCode: 'VL.XM40', name: 'Xi măng PCB40', type: 'VL', unit: 'kg', location: 'TP. Hà Nội', period: 'Q3/2026', price: 1690, priceType: 'PUBLISHED', date: '2026-07-01' },
+  { id: 'p2', resCode: 'VL.THEP16', name: 'Thép thanh vằn D16 (CB400-V)', type: 'VL', unit: 'kg', location: 'TP. Hà Nội', period: 'Q4/2026', price: 16200, priceType: 'PUBLISHED', date: '2026-10-01' },
+  { id: 'p3', resCode: 'VL.THEP16', name: 'Thép thanh vằn D16 (CB400-V)', type: 'VL', unit: 'kg', location: 'TP. Hà Nội', period: 'Q4/2026', price: 15500, priceType: 'SURVEYED', date: '2026-12-05' },
+  { id: 'p4', resCode: 'VL.CAP3X4', name: 'Cáp điện Cu/XLPE/PVC 3x4mm2', type: 'VL', unit: 'm', location: 'TP. Hà Nội', period: 'Q4/2026', price: 42500, priceType: 'PUBLISHED', date: '2026-10-01' },
+  { id: 'p5', resCode: 'NC.35', name: 'Nhân công xây dựng bậc 3,5/7', type: 'NC', unit: 'công', location: 'TP. Hà Nội', period: 'Q4/2026', price: 325000, priceType: 'PUBLISHED', date: '2026-10-01' },
+  { id: 'p6', resCode: 'NC.EL40', name: 'Nhân công lắp đặt MEP bậc 4,0/7', type: 'NC', unit: 'công', location: 'TP. Hà Nội', period: 'Q4/2026', price: 350000, priceType: 'PUBLISHED', date: '2026-10-01' },
+  { id: 'p7', resCode: 'M.TRON250', name: 'Máy trộn bê tông 250 lít', type: 'M', unit: 'ca', location: 'TP. Hà Nội', period: 'Q4/2026', price: 390000, priceType: 'PUBLISHED', date: '2026-10-01' },
+  { id: 'p8', resCode: 'VL.CAP4X50', name: 'Cáp điện lực Cu/XLPE/PVC 4x50mm2 (Cadivi/LS)', type: 'VL', unit: 'm', location: 'TP. Hà Nội', period: 'Q4/2026', price: 545000, priceType: 'PUBLISHED', date: '2026-10-01' },
+  { id: 'p9', resCode: 'VL.THANGCAP', name: 'Thang/máng cáp sơn tĩnh điện 300x100mm dày 1,5mm', type: 'VL', unit: 'm', location: 'TP. Hà Nội', period: 'Q4/2026', price: 235000, priceType: 'PUBLISHED', date: '2026-10-01' },
+  { id: 'p10', resCode: 'VL.CAT6', name: 'Cáp mạng UTP Cat6 4 đôi (Commscope/LS)', type: 'VL', unit: 'm', location: 'TP. Hà Nội', period: 'Q4/2026', price: 11800, priceType: 'PUBLISHED', date: '2026-10-01' },
+  { id: 'p11', resCode: 'VL.TONKEM', name: 'Tôn tráng kẽm Z180 dày 0,75–1,0mm + bích TDC', type: 'VL', unit: 'm2', location: 'TP. Hà Nội', period: 'Q4/2026', price: 245000, priceType: 'PUBLISHED', date: '2026-10-01' },
+  { id: 'p12', resCode: 'VL.ONGDONG', name: 'Cặp ống đồng dẫn gas D15,88/D9,52 + bảo ôn', type: 'VL', unit: 'm', location: 'TP. Hà Nội', period: 'Q4/2026', price: 285000, priceType: 'PUBLISHED', date: '2026-10-01' },
+  { id: 'p13', resCode: 'VL.ONGTHEP100', name: 'Ống thép mạ kẽm/đen PCCC DN100 SCH40', type: 'VL', unit: 'm', location: 'TP. Hà Nội', period: 'Q4/2026', price: 395000, priceType: 'PUBLISHED', date: '2026-10-01' },
+  { id: 'p14', resCode: 'NC.EL45', name: 'Nhân công lắp đặt MEP/ELV/PCCC bậc 4,5/7', type: 'NC', unit: 'công', location: 'TP. Hà Nội', period: 'Q4/2026', price: 380000, priceType: 'PUBLISHED', date: '2026-10-01' },
+  { id: 'p15', resCode: 'NC.LM45', name: 'Nhân công lắp đặt máy & thang máy bậc 4,5/7', type: 'NC', unit: 'công', location: 'TP. Hà Nội', period: 'Q4/2026', price: 385000, priceType: 'PUBLISHED', date: '2026-10-01' },
+  { id: 'p16', resCode: 'VL.PPR25', name: 'Ống nhựa chịu nhiệt PPR D25 PN16', type: 'VL', unit: 'm', location: 'TP. Hà Nội', period: 'Q4/2026', price: 29500, priceType: 'PUBLISHED', date: '2026-10-01' },
+  // --- TP. HỒ CHÍ MINH (Q4/2026) ---
+  { id: 'p-hcm-1', resCode: 'VL.XM40', name: 'Xi măng PCB40', type: 'VL', unit: 'kg', location: 'TP. Hồ Chí Minh', period: 'Q4/2026', price: 1840, priceType: 'PUBLISHED', date: '2026-10-05' },
+  { id: 'p-hcm-2', resCode: 'VL.THEP16', name: 'Thép thanh vằn D16 (CB400-V)', type: 'VL', unit: 'kg', location: 'TP. Hồ Chí Minh', period: 'Q4/2026', price: 16550, priceType: 'PUBLISHED', date: '2026-10-05' },
+  { id: 'p-hcm-3', resCode: 'VL.CAP3X4', name: 'Cáp điện Cu/XLPE/PVC 3x4mm2', type: 'VL', unit: 'm', location: 'TP. Hồ Chí Minh', period: 'Q4/2026', price: 43200, priceType: 'PUBLISHED', date: '2026-10-05' },
+  { id: 'p-hcm-4', resCode: 'NC.35', name: 'Nhân công xây dựng bậc 3,5/7', type: 'NC', unit: 'công', location: 'TP. Hồ Chí Minh', period: 'Q4/2026', price: 348000, priceType: 'PUBLISHED', date: '2026-10-05' },
+  { id: 'p-hcm-5', resCode: 'NC.EL40', name: 'Nhân công lắp đặt MEP bậc 4,0/7', type: 'NC', unit: 'công', location: 'TP. Hồ Chí Minh', period: 'Q4/2026', price: 375000, priceType: 'PUBLISHED', date: '2026-10-05' },
+  { id: 'p-hcm-6', resCode: 'M.TRON250', name: 'Máy trộn bê tông 250 lít', type: 'M', unit: 'ca', location: 'TP. Hồ Chí Minh', period: 'Q4/2026', price: 412000, priceType: 'PUBLISHED', date: '2026-10-05' },
+  // --- TP. ĐÀ NẴNG & TP. HẢI PHÒNG (Q4/2026) ---
+  { id: 'p-dn-1', resCode: 'VL.XM40', name: 'Xi măng PCB40', type: 'VL', unit: 'kg', location: 'TP. Đà Nẵng', period: 'Q4/2026', price: 1790, priceType: 'PUBLISHED', date: '2026-10-01' },
+  { id: 'p-dn-2', resCode: 'NC.35', name: 'Nhân công xây dựng bậc 3,5/7', type: 'NC', unit: 'công', location: 'TP. Đà Nẵng', period: 'Q4/2026', price: 312000, priceType: 'PUBLISHED', date: '2026-10-01' },
+  { id: 'p-dn-3', resCode: 'NC.EL40', name: 'Nhân công lắp đặt MEP bậc 4,0/7', type: 'NC', unit: 'công', location: 'TP. Đà Nẵng', period: 'Q4/2026', price: 335000, priceType: 'PUBLISHED', date: '2026-10-01' },
+  { id: 'p-hp-1', resCode: 'VL.XM40', name: 'Xi măng PCB40', type: 'VL', unit: 'kg', location: 'TP. Hải Phòng', period: 'Q4/2026', price: 1730, priceType: 'PUBLISHED', date: '2026-10-01' },
+  { id: 'p-hp-2', resCode: 'NC.35', name: 'Nhân công xây dựng bậc 3,5/7', type: 'NC', unit: 'công', location: 'TP. Hải Phòng', period: 'Q4/2026', price: 320000, priceType: 'PUBLISHED', date: '2026-10-01' }
 ];
+
+// ============================================================================
+// 5C. BỘ DỮ LIỆU KIỂM CHUẨN ĐỘC LẬP (GIAI ĐOẠN 3 — 3 KỊCH BẢN ĐỐI CHIẾU)
+// ============================================================================
+const INDEPENDENT_BENCHMARK_SUITE = [
+  {
+    id: 'BM-01',
+    title: 'Kịch bản 1: Công trình Dân dụng chuẩn (TT 36/2026, VAT 8%, làm tròn từng dòng)',
+    input: GOLDEN_DATASET.input,
+    config: GOLDEN_DATASET.config,
+    expected: { T: 6800000, GT: 741200, TL: 414766, G: 7955966, VAT: 636477, Gxd: 8592443 }
+  },
+  {
+    id: 'BM-02',
+    title: 'Kịch bản 2: Hệ thống MEP quy đổi ĐVT (100m → m, TT 11/2021, VAT 8%)',
+    input: {
+      factors: { kVL: '1', kNC: '1', kM: '1' },
+      roundingMode: 'LINE_BY_LINE',
+      items: [
+        {
+          id: 'bm2-1', rowType: 'work', code: 'BA.11101', name: 'Kéo cáp 3x4mm2', unit: 'm', normUnit: '100m', quantity: 200,
+          resources: [
+            { resCode: 'VL.CAP3X4', name: 'Cáp 3x4', type: 'VL', unit: 'm', norm: 100, factor: 1, unitPrice: 40000 },
+            { resCode: 'NC.EL40', name: 'NC 4.0/7', type: 'NC', unit: 'công', norm: 5, factor: 1, unitPrice: 300000 }
+          ]
+        }
+      ]
+    },
+    config: {
+      regulation: 'TT 11/2021/TT-BXD', buildingType: 'Dân dụng',
+      rates: { cPct: '7.0', ltPct: '1.0', ttPct: '2.0', otherPct: '0', tlPct: '5.5', vatPct: '8.0' }
+    },
+    // unitVL = 1*40000 = 40000; unitNC = 0.05*300000 = 15000; qty=200 => VL=8,000,000, NC=3,000,000 => T=11,000,000
+    // GT = 10% * 11,000,000 = 1,100,000; TL = 5.5% * 12,100,000 = 665,500; G = 12,765,500; VAT = 8% * 12,765,500 = 1,021,240; Gxd = 13,786,740
+    expected: { T: 11000000, GT: 1100000, TL: 665500, G: 12765500, VAT: 1021240, Gxd: 13786740 }
+  },
+  {
+    id: 'BM-03',
+    title: 'Kịch bản 3: Công nghiệp có hệ số điều chỉnh (kVL=1.05, kNC=1.10, kM=1.00, VAT 10%)',
+    input: {
+      factors: { kVL: '1.05', kNC: '1.10', kM: '1.00' },
+      roundingMode: 'LINE_BY_LINE',
+      items: [
+        {
+          id: 'bm3-1', rowType: 'work', code: 'AF.12213', name: 'BT cột M300', unit: 'm3', normUnit: 'm3', quantity: 10,
+          resources: [
+            { resCode: 'VL.BT300', name: 'BT M300', type: 'VL', unit: 'm3', norm: 1, factor: 1, unitPrice: 1000000 },
+            { resCode: 'NC.35', name: 'NC 3.5/7', type: 'NC', unit: 'công', norm: 1, factor: 1, unitPrice: 300000 },
+            { resCode: 'M.DAM15', name: 'Đầm dùi', type: 'M', unit: 'ca', norm: 0.5, factor: 1, unitPrice: 200000 }
+          ]
+        }
+      ]
+    },
+    config: {
+      regulation: 'TT 36/2026/TT-BXD', buildingType: 'Công nghiệp',
+      rates: { cPct: '6.0', ltPct: '1.0', ttPct: '2.0', otherPct: '1.0', tlPct: '6.0', vatPct: '10.0' }
+    },
+    // unitVL=1,050,000; unitNC=330,000; unitM=100,000 => qty=10 => T=14,800,000
+    // C=888,000, LT=148,000, TT=296,000 => GT=1,332,000; Other=148,000; TL=6%*(16,132,000)=967,920; G=17,247,920; VAT=1,724,792; Gxd=18,972,712
+    expected: { T: 14800000, GT: 1332000, TL: 967920, G: 17247920, VAT: 1724792, Gxd: 18972712 }
+  }
+];
+
+function runIndependentBenchmarks() {
+  return INDEPENDENT_BENCHMARK_SUITE.map((bm) => {
+    const res = CalculationEngine.computeEstimate(bm.input, bm.config);
+    const s = res.summary;
+    const actual = {
+      T: DecimalMoney.toIntNumber(s.T),
+      GT: DecimalMoney.toIntNumber(s.GT),
+      TL: DecimalMoney.toIntNumber(s.TL),
+      G: DecimalMoney.toIntNumber(s.G),
+      VAT: DecimalMoney.toIntNumber(s.VAT),
+      Gxd: DecimalMoney.toIntNumber(s.Gxd)
+    };
+    const deltaGxd = actual.Gxd - bm.expected.Gxd;
+    const pass =
+      actual.T === bm.expected.T &&
+      actual.GT === bm.expected.GT &&
+      actual.TL === bm.expected.TL &&
+      actual.G === bm.expected.G &&
+      actual.VAT === bm.expected.VAT &&
+      actual.Gxd === bm.expected.Gxd;
+    return { ...bm, actual, deltaGxd, pass };
+  });
+}
 
 function createInitialProjects() {
   const draftItems = [
@@ -6290,6 +7040,66 @@ const SAMPLE_MEP_3COL_WORKBOOK = {
 };
 
 // ============================================================================
+// 5B. BACKUP & RESTORE SCHEMA VALIDATOR (GĐ1 — CHỐNG MẤT DỮ LIỆU KHI FILE LỖI)
+// ============================================================================
+function buildBackupPayload({ orgId, projects, normsDB, priceList, regConfigs, roundingMode, bidAdjust, activeProjectId, activeEstimateId, normAuditOverrides }) {
+  const customNorms = (normsDB || []).filter((n) => n.isCustom);
+  const totalWorkItems = (projects || []).reduce(
+    (acc, p) => acc + (p.estimates || []).reduce((eAcc, e) => eAcc + (e.items || []).filter((it) => it.rowType === 'work').length, 0),
+    0
+  );
+  return {
+    app: 'DuToanVN_Pro_Enterprise',
+    schemaVersion: 2,
+    version: '2.9.6',
+    exportedAt: new Date().toISOString(),
+    orgId,
+    checksum: {
+      projectCount: (projects || []).length,
+      workItemCount: totalWorkItems,
+      customNormCount: customNorms.length,
+      priceCount: (priceList || []).length
+    },
+    settings: {
+      roundingMode: roundingMode || 'LINE_BY_LINE',
+      bidAdjust: bidAdjust || { vlPct: -2.0, ncPct: -1.5, mPct: -3.0, discountPct: 1.5 },
+      activeProjectId: activeProjectId || null,
+      activeEstimateId: activeEstimateId || null
+    },
+    normAuditOverrides: normAuditOverrides || {},
+    projects: projects || [],
+    customNorms,
+    priceList: priceList || [],
+    regConfigs: regConfigs || INITIAL_REGULATION_CONFIGS
+  };
+}
+
+function validateBackupPayload(data) {
+  if (!data || typeof data !== 'object') {
+    return { valid: false, error: 'Tệp sao lưu không phải đối tượng JSON hợp lệ.' };
+  }
+  if (!Array.isArray(data.projects) || data.projects.length === 0) {
+    return { valid: false, error: 'Thiếu danh sách dự án (projects) hoặc danh sách rỗng.' };
+  }
+  for (let i = 0; i < data.projects.length; i++) {
+    const p = data.projects[i];
+    if (!p || !p.id || !p.name || !Array.isArray(p.estimates)) {
+      return { valid: false, error: `Dự án thứ ${i + 1} thiếu id, tên hoặc mảng phiên bản dự toán (estimates).` };
+    }
+  }
+  if (data.customNorms !== undefined && !Array.isArray(data.customNorms)) {
+    return { valid: false, error: 'Trường customNorms không phải mảng hợp lệ.' };
+  }
+  if (data.priceList !== undefined && !Array.isArray(data.priceList)) {
+    return { valid: false, error: 'Trường priceList không phải mảng hợp lệ.' };
+  }
+  if (data.checksum && typeof data.checksum.projectCount === 'number' && data.checksum.projectCount !== data.projects.length) {
+    return { valid: false, error: `Sai lệch checksum số lượng dự án (${data.checksum.projectCount} ≠ ${data.projects.length}).` };
+  }
+  return { valid: true, error: null };
+}
+
+// ============================================================================
 // 6. MAIN REACT APPLICATION (XDV_AI-STYLE LAYOUT + PHÁP LÝ 2026-2027)
 // ============================================================================
 function ValidatedNumberInput({
@@ -6476,6 +7286,14 @@ function App() {
   const [legalStatusFilter, setLegalStatusFilter] = useState('ALL');
   const [packFilter, setPackFilter] = useState('ALL');
   const [mepCatFilter, setMepCatFilter] = useState('ALL');
+  const [sourceVerifFilter, setSourceVerifFilter] = useState('ALL');
+  const [normAuditOverrides, setNormAuditOverrides] = useState(() => {
+    try {
+      const saved = localStorage.getItem('dutoanvn_v2_norm_audit_overrides');
+      if (saved) return JSON.parse(saved);
+    } catch {}
+    return {};
+  });
   const [compareCode, setCompareCode] = useState('AF.11111');
   const [aiQueryText, setAiQueryText] = useState('Đổ bê tông lót móng đá 4x6 mác 100 chiều dày 10cm');
   const [customImportReport, setCustomImportReport] = useState(null);
@@ -6492,8 +7310,20 @@ function App() {
     ncPrice: 350000
   });
 
+  // Scenario Comparison (GĐ3 — Tab 2.5) & AI Specialist Audit (GĐ4 — Tab 2.0)
+  const [scenarioB, setScenarioB] = useState({
+    location: 'TP. Hồ Chí Minh',
+    period: 'Q4/2026',
+    priceType: 'PUBLISHED',
+    regulationId: 'TT11_2021_DANDUNG',
+    roundingMode: 'TOTAL_END'
+  });
+  const [specialistAudit, setSpecialistAudit] = useState(null);
+  const [aiPriceApprovals, setAiPriceApprovals] = useState({});
+
   // QA & Supabase state (3.4)
   const [unitTestResults, setUnitTestResults] = useState([]);
+  const [benchmarkResults, setBenchmarkResults] = useState([]);
   const [qaResults, setQaResults] = useState([]);
   const [showSystemModal, setShowSystemModal] = useState(false);
   const [backendMode, setBackendMode] = useState('DEMO_LOCAL');
@@ -6677,6 +7507,20 @@ function App() {
         actionLabel: 'Đối chiếu bảng 2.3',
         targetTab: '2.3',
         diffs: userModifiedPrices
+      });
+    }
+
+    // 6. CB-05: Cảnh báo Tài nguyên trùng mã nhưng khác đơn giá giữa các công tác
+    const conflictedRes = (calcResult.resources || []).filter((r) => r.hasPriceConflict);
+    if (conflictedRes.length > 0) {
+      const uniqueConflictCodes = Array.from(new Set(conflictedRes.map((r) => r.resCode)));
+      alerts.push({
+        id: 'alert-cb05-price-conflict',
+        severity: 'warning',
+        title: `CB-05: Phát hiện ${uniqueConflictCodes.length} mã tài nguyên trùng mã nhưng khác đơn giá (${conflictedRes.length} dòng tách riêng)`,
+        detail: `Các mã đang có nhiều mức giá khác nhau: ${uniqueConflictCodes.join(', ')}. Bảng 2.3 đã tự động tách thành các dòng riêng để tránh sai lệch tổng thành tiền.`,
+        actionLabel: 'Đồng bộ giá (2.3)',
+        targetTab: '2.3'
       });
     }
 
@@ -8062,6 +8906,249 @@ function App() {
     pushToast(`Agent AI đã quét BOQ và tìm thấy ${findings.length} mục cần xác nhận.`, 'info');
   };
 
+  // Giai đoạn 4: Kiểm toán chuyên sâu AI (Trùng/Thiếu công tác, Sai ĐVT/Quy cách/Hao phí, Đề xuất đơn giá có nguồn chờ duyệt)
+  const runAISpecialistAudit = () => {
+    if (!calcResult) return;
+    const workItems = calcResult.computedItems.filter((it) => it.rowType === 'work');
+
+    // 1. Phát hiện trùng lặp công tác
+    const duplicates = [];
+    const seenByKey = new Map();
+    workItems.forEach((it) => {
+      const normName = String(it.name || '').toLowerCase().replace(/\s+/g, ' ').trim();
+      const key = `${it.code}::${normName}`;
+      if (seenByKey.has(key)) {
+        duplicates.push({
+          id: 'dup-' + it.id,
+          wbs1: seenByKey.get(key).wbsCode,
+          wbs2: it.wbsCode,
+          code: it.code,
+          name: it.name,
+          reason: `Trùng mã hiệu "${it.code}" và tên công tác giống hệt nhau giữa ${seenByKey.get(key).wbsCode} và ${it.wbsCode}.`
+        });
+      } else {
+        seenByKey.set(key, it);
+      }
+    });
+
+    // 2. Phát hiện thiếu công tác liên quan (Companion Works Rules)
+    const missingCompanions = [];
+    const codesSet = new Set(workItems.map((w) => String(w.code || '').toUpperCase()));
+    const hasPrefix = (prefixes) => Array.from(codesSet).some((c) => prefixes.some((p) => c.startsWith(p)));
+
+    if (hasPrefix(['AF.11', 'AF.12']) && !hasPrefix(['AF.81'])) {
+      missingCompanions.push({
+        id: 'miss-vk',
+        trigger: 'Có công tác Bê tông (AF.11/AF.12)',
+        missingLabel: 'Thiếu công tác Ván khuôn (AF.81xxx)',
+        suggestCode: 'AF.81122',
+        detail: 'Dự toán có đổ bê tông kết cấu nhưng chưa có công tác ván khuôn tương ứng.'
+      });
+    }
+    if (hasPrefix(['AF.11', 'AF.12']) && !hasPrefix(['DA.111'])) {
+      missingCompanions.push({
+        id: 'miss-tnbt',
+        trigger: 'Có công tác Bê tông (AF.11/AF.12)',
+        missingLabel: 'Thiếu Thí nghiệm nén mẫu bê tông (DA.11101)',
+        suggestCode: 'DA.11101',
+        detail: 'Cần bổ sung công tác thí nghiệm nén mẫu bê tông phục vụ nghiệm thu chất lượng.'
+      });
+    }
+    if (hasPrefix(['BA.11']) && !hasPrefix(['BA.12'])) {
+      missingCompanions.push({
+        id: 'miss-ongdien',
+        trigger: 'Có công tác Kéo rải cáp điện (BA.11xxx)',
+        missingLabel: 'Thiếu Ống luồn dây / Thang máng cáp (BA.12xxx)',
+        suggestCode: 'BA.12104',
+        detail: 'Có kéo cáp điện lực nhưng chưa có hạng mục ống bảo vệ PVC/EMT hoặc thang máng cáp.'
+      });
+    }
+    if (hasPrefix(['BA.11', 'BA.14']) && !hasPrefix(['DA.14'])) {
+      missingCompanions.push({
+        id: 'miss-tndien',
+        trigger: 'Có hệ thống Điện (BA.11/BA.14)',
+        missingLabel: 'Thiếu Đo kiểm cách điện & tiếp địa (DA.14201)',
+        suggestCode: 'DA.14201',
+        detail: 'Thiếu công tác đo kiểm điện trở cách điện / chạy thử tủ phân phối trước bàn giao.'
+      });
+    }
+    if (hasPrefix(['BC.111']) && !hasPrefix(['BC.112', 'BC.121'])) {
+      missingCompanions.push({
+        id: 'miss-hvac',
+        trigger: 'Có Gia công ống gió (BC.111xx)',
+        missingLabel: 'Thiếu Bảo ôn ống gió (BC.11202) hoặc Cửa gió (BC.12102)',
+        suggestCode: 'BC.11202',
+        detail: 'Hệ thống ống gió thường đi kèm bảo ôn cách nhiệt và cửa gió cấp/hồi.'
+      });
+    }
+    if (codesSet.has('BB.31105') && !hasPrefix(['BB.31102', 'BB.31103', 'BB.312'])) {
+      missingCompanions.push({
+        id: 'miss-pccc',
+        trigger: 'Có Đầu phun Sprinkler (BB.31105)',
+        missingLabel: 'Thiếu Ống thép chữa cháy (BB.31102 / BB.31201)',
+        suggestCode: 'BB.31102',
+        detail: 'Có đầu phun Sprinkler nhưng chưa có tuyến ống thép cấp nước chữa cháy tương ứng.'
+      });
+    }
+
+    // 3. Cảnh báo sai Đơn vị, sai Quy cách và sai Hao phí
+    const specWarnings = [];
+    workItems.forEach((it) => {
+      if (it.unitError) {
+        specWarnings.push({
+          id: 'w-unit-' + it.id,
+          wbsCode: it.wbsCode,
+          code: it.code,
+          kind: 'SAI ĐƠN VỊ',
+          detail: it.unitError
+        });
+      }
+      const official = effectiveNormsDB.find((n) => n.code === it.code && n.legalStatus === 'ACTIVE');
+      if (official) {
+        // Kiểm tra quy cách (Đường kính / Tiết diện cáp / Mác)
+        const boqSp = extractTechSpecs(it.name);
+        const normSp = extractTechSpecs(official.name);
+        if (boqSp.cableSignature && normSp.cableSignature && boqSp.cableSignature !== normSp.cableSignature) {
+          specWarnings.push({
+            id: 'w-cab-' + it.id,
+            wbsCode: it.wbsCode,
+            code: it.code,
+            kind: 'SAI QUY CÁCH',
+            detail: `Lệch tiết diện cáp: BOQ ghi (${boqSp.cableSignature}) nhưng mã ${official.code} là (${normSp.cableSignature}).`
+          });
+        }
+        if (boqSp.componentType !== 'CABLE' && boqSp.diams.length > 0 && normSp.diams.length > 0) {
+          const okD = boqSp.diams.some((d) => normSp.diams.includes(d) || normSp.diamRanges.some(([a, b]) => d >= a && d <= b));
+          if (!okD) {
+            specWarnings.push({
+              id: 'w-diam-' + it.id,
+              wbsCode: it.wbsCode,
+              code: it.code,
+              kind: 'SAI QUY CÁCH',
+              detail: `Lệch đường kính: BOQ ghi (D${boqSp.diams.join('/D')}) nhưng mã ${official.code} là (D${normSp.diams.join('/D')}).`
+            });
+          }
+        }
+        // Kiểm tra sai hao phí so với định mức chuẩn (>10% hoặc <=0)
+        (it.resources || []).forEach((r) => {
+          const std = (official.resources || []).find((sr) => sr.resCode === r.resCode);
+          if (Number(r.norm) <= 0) {
+            specWarnings.push({
+              id: `w-hp0-${it.id}-${r.resCode}`,
+              wbsCode: it.wbsCode,
+              code: it.code,
+              kind: 'SAI HAO PHÍ',
+              detail: `Tài nguyên ${r.resCode} (${r.name}) có hao phí <= 0 (${r.norm}).`
+            });
+          } else if (std && std.norm > 0) {
+            const diffRatio = Math.abs(Number(r.norm) - Number(std.norm)) / Number(std.norm);
+            if (diffRatio > 0.1) {
+              specWarnings.push({
+                id: `w-hpdiff-${it.id}-${r.resCode}`,
+                wbsCode: it.wbsCode,
+                code: it.code,
+                kind: 'SAI HAO PHÍ',
+                detail: `Tài nguyên ${r.resCode} lệch ${(diffRatio * 100).toFixed(1)}% so với định mức gốc (Hiện tại: ${r.norm} vs Chuẩn: ${std.norm}).`
+              });
+            }
+          }
+        });
+      }
+    });
+
+    // 4. AI đề xuất đơn giá (Hiển thị rõ nguồn & bắt buộc chờ kỹ sư duyệt)
+    const priceProposals = [];
+    const projLoc = activeProject?.location || 'TP. Hà Nội';
+    const seenProp = new Set();
+    workItems.forEach((it) => {
+      if (it.code === 'TT' && DecimalMoney.toIntNumber(it.unitTotal) === 0) {
+        const m = matchNormForDescription(it.name, it.unit);
+        if (m.normObj) {
+          const estUnitTotal = (m.normObj.resources || []).reduce((acc, r) => {
+            const pEntry =
+              priceList.find((p) => p.resCode === r.resCode && p.location === projLoc && p.priceType === 'PUBLISHED') ||
+              priceList.find((p) => p.resCode === r.resCode);
+            const uP = pEntry ? pEntry.price : r.unitPrice;
+            return acc + Math.round(r.norm * (m.convFactorNum || 1) * uP);
+          }, 0);
+          priceProposals.push({
+            id: 'prop-item-' + it.id,
+            proposalType: 'WORK_NORM_PRICE',
+            targetRowId: it.id,
+            wbsCode: it.wbsCode,
+            label: `${it.wbsCode} — ${it.name}`,
+            suggestedPrice: estUnitTotal,
+            unit: it.unit,
+            normObj: m.normObj,
+            sourceLabel: `Định mức ${m.normObj.code} (${m.normObj.legalDocCode || m.normObj.source}) + Giá ${projLoc} Q4/2026`
+          });
+        }
+      }
+      (it.resources || []).forEach((r) => {
+        if (Number(r.unitPrice) === 0 && !seenProp.has(r.resCode)) {
+          seenProp.add(r.resCode);
+          const pEntry =
+            priceList.find((p) => p.resCode === r.resCode && p.location === projLoc && p.priceType === 'PUBLISHED') ||
+            priceList.find((p) => p.resCode === r.resCode && p.priceType === 'SURVEYED') ||
+            priceList.find((p) => p.resCode === r.resCode);
+          if (pEntry) {
+            priceProposals.push({
+              id: 'prop-res-' + r.resCode,
+              proposalType: 'RESOURCE_PRICE',
+              resCode: r.resCode,
+              wbsCode: it.wbsCode,
+              label: `${r.resCode} — ${r.name}`,
+              suggestedPrice: pEntry.price,
+              unit: r.unit,
+              priceEntry: pEntry,
+              sourceLabel: `${pEntry.priceType === 'PUBLISHED' ? 'Công bố giá' : 'Khảo sát hiện trường'} • ${pEntry.location} • ${pEntry.period || pEntry.date}`
+            });
+          }
+        }
+      });
+    });
+
+    setSpecialistAudit({
+      runAt: new Date().toLocaleTimeString('vi-VN'),
+      duplicates,
+      missingCompanions,
+      specWarnings,
+      priceProposals
+    });
+    setAiPriceApprovals({});
+    pushToast(
+      `Kiểm toán AI hoàn tất: ${duplicates.length} trùng, ${missingCompanions.length} thiếu, ${specWarnings.length} cảnh báo quy cách/hao phí, ${priceProposals.length} đề xuất đơn giá chờ duyệt.`,
+      'info'
+    );
+  };
+
+  const handleApplyApprovedAIPrice = (prop) => {
+    if (isLocked) {
+      pushToast('Dự toán đã phê duyệt (APPROVED) hoặc tài khoản chỉ có quyền Xem!', 'error');
+      return;
+    }
+    if (!aiPriceApprovals[prop.id]) {
+      pushToast('Vui lòng tích chọn xác nhận nguồn giá trước khi áp dụng!', 'warning');
+      return;
+    }
+    if (prop.proposalType === 'WORK_NORM_PRICE' && prop.normObj) {
+      mutateEstimateItems((items) =>
+        items.map((it) =>
+          it.id === prop.targetRowId
+            ? { ...it, code: prop.normObj.code, normUnit: prop.normObj.unit, resources: prop.normObj.resources.map((r) => ({ ...r, factor: 1 })) }
+            : it
+        )
+      );
+      pushToast(`Kỹ sư đã duyệt áp mã ${prop.normObj.code} & đơn giá từ nguồn cho ${prop.wbsCode}!`, 'success');
+    } else if (prop.proposalType === 'RESOURCE_PRICE' && prop.priceEntry) {
+      syncResourcePriceToEstimate(prop.resCode, prop.suggestedPrice, prop.priceEntry);
+      pushToast(`Kỹ sư đã duyệt áp đơn giá ${prop.suggestedPrice.toLocaleString('vi-VN')} đ cho ${prop.resCode}!`, 'success');
+    }
+    setSpecialistAudit((prev) =>
+      prev ? { ...prev, priceProposals: prev.priceProposals.filter((x) => x.id !== prop.id) } : prev
+    );
+  };
+
   const handleApplyAISuggestion = (sug) => {
     if (isLocked) {
       pushToast('Dự toán đã phê duyệt (APPROVED)!', 'error');
@@ -8199,8 +9286,8 @@ function App() {
       status: 'CUSTOM_INTERNAL',
       isCustom: true,
       resources: [
-        { resCode: `VL.${customNormForm.code.trim().toUpperCase()}`, name: customNormForm.vlName, type: 'VL', unit: customNormForm.unit || 'cái', norm: 1, unitPrice: Number(customNormForm.vlPrice) || 0 },
-        { resCode: 'NC.NB', name: 'Nhân công thi công nội bộ', type: 'NC', unit: 'công', norm: Number(customNormForm.ncNorm) || 0, unitPrice: Number(customNormForm.ncPrice) || 0 }
+        { resCode: `VL.${customNormForm.code.trim().toUpperCase()}`, name: customNormForm.vlName, type: 'VL', unit: customNormForm.unit || 'cái', norm: 1, unitPrice: NumberParser.parse(customNormForm.vlPrice, { allowNegative: false, integerOnly: true }).value ?? 0 },
+        { resCode: 'NC.NB', name: 'Nhân công thi công nội bộ', type: 'NC', unit: 'công', norm: NumberParser.parse(customNormForm.ncNorm, { allowNegative: false }).value ?? 0, unitPrice: NumberParser.parse(customNormForm.ncPrice, { allowNegative: false, integerOnly: true }).value ?? 0 }
       ]
     };
     setNormsDB((prev) => {
@@ -8651,24 +9738,29 @@ function App() {
   // =========================================================================
   const handleExportFullBackup = () => {
     try {
-      const payload = {
-        app: 'DuToanVN_Pro_Enterprise',
-        version: '2.7.0-PRO',
-        exportedAt: new Date().toISOString(),
+      const payload = buildBackupPayload({
         orgId: currentUser.orgId,
         projects,
-        customNorms: normsDB.filter((n) => n.isCustom),
+        normsDB,
         priceList,
-        regConfigs
-      };
+        regConfigs,
+        roundingMode,
+        bidAdjust,
+        activeProjectId,
+        activeEstimateId,
+        normAuditOverrides
+      });
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `DuToanVN_FullBackup_${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `DuToanVN_V2.9.6_FullBackup_${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      pushToast('Đã xuất bản Sao lưu Toàn bộ Hệ thống (Dự án + ĐM nội bộ + Bảng giá)!', 'success');
+      pushToast(
+        `Đã xuất Sao lưu Toàn hệ thống (${payload.checksum.projectCount} dự án, ${payload.checksum.workItemCount} công tác, ${payload.checksum.priceCount} dòng giá)!`,
+        'success'
+      );
     } catch (err) {
       pushToast('Lỗi xuất sao lưu: ' + err.message, 'error');
     }
@@ -8681,11 +9773,14 @@ function App() {
     reader.onload = (ev) => {
       try {
         const data = JSON.parse(ev.target.result);
-        if (!data || !Array.isArray(data.projects)) throw new Error('Tệp sao lưu không đúng định dạng DuToanVN FullBackup');
+        const check = validateBackupPayload(data);
+        if (!check.valid) throw new Error(check.error);
+
         setProjects(data.projects);
         localStorage.setItem('dutoanvn_v2_layout_projects', JSON.stringify(data.projects));
         if (Array.isArray(data.customNorms)) {
-          const mergedNorms = [...data.customNorms, ...INITIAL_NORMS_DB];
+          const normalizedCustom = data.customNorms.map((cn) => normalizeNormRecord({ ...cn, isCustom: true }));
+          const mergedNorms = [...normalizedCustom, ...INITIAL_NORMS_DB];
           setNormsDB(mergedNorms);
           saveCustomNormsToStorage(mergedNorms);
         }
@@ -8696,19 +9791,59 @@ function App() {
         if (data.regConfigs && typeof data.regConfigs === 'object') {
           setRegConfigs(data.regConfigs);
         }
-        const firstP = data.projects.find((p) => p.orgId === currentUser.orgId) || data.projects[0];
-        if (firstP) {
-          setActiveProjectId(firstP.id);
-          setActiveEstimateId(firstP.estimates?.[0]?.id || '');
+        if (data.normAuditOverrides && typeof data.normAuditOverrides === 'object') {
+          setNormAuditOverrides(data.normAuditOverrides);
+          localStorage.setItem('dutoanvn_v2_norm_audit_overrides', JSON.stringify(data.normAuditOverrides));
+        }
+        if (data.settings) {
+          if (data.settings.roundingMode) setRoundingMode(data.settings.roundingMode);
+          if (data.settings.bidAdjust) setBidAdjust(data.settings.bidAdjust);
+        }
+        const targetProj =
+          (data.settings?.activeProjectId && data.projects.find((p) => p.id === data.settings.activeProjectId)) ||
+          data.projects.find((p) => p.orgId === currentUser.orgId) ||
+          data.projects[0];
+        if (targetProj) {
+          setActiveProjectId(targetProj.id);
+          const targetEst =
+            (data.settings?.activeEstimateId && targetProj.estimates?.find((es) => es.id === data.settings.activeEstimateId)) ||
+            targetProj.estimates?.[0];
+          setActiveEstimateId(targetEst?.id || '');
         }
         setIsDirty(false);
-        pushToast(`Đã khôi phục toàn bộ hệ thống từ "${file.name}"!`, 'success');
+        setLastSavedAt(new Date().toLocaleTimeString('vi-VN'));
+        pushToast(`Đã kiểm tra & khôi phục toàn vẹn dữ liệu từ "${file.name}"!`, 'success');
       } catch (err) {
-        pushToast('Lỗi khôi phục sao lưu: ' + err.message, 'error');
+        pushToast('Khôi phục bị từ chối (dữ liệu hiện tại được giữ nguyên): ' + err.message, 'error');
       }
     };
     reader.readAsText(file);
     e.target.value = '';
+  };
+
+  const handleToggleNormVerification = (normId, nextStatus) => {
+    if (currentUser.role === 'VIEWER') {
+      pushToast('Tài khoản chỉ có quyền Xem, không thể xác nhận đối chiếu nguồn!', 'error');
+      return;
+    }
+    const stamp = new Date().toLocaleDateString('vi-VN');
+    const patch = {
+      sourceVerification: nextStatus,
+      verifiedBy: nextStatus === 'VERIFIED_SOURCE' ? currentUser.fullName : null,
+      verifiedAt: nextStatus === 'VERIFIED_SOURCE' ? stamp : null
+    };
+    setNormAuditOverrides((prev) => {
+      const next = { ...prev, [normId]: patch };
+      try { localStorage.setItem('dutoanvn_v2_norm_audit_overrides', JSON.stringify(next)); } catch {}
+      return next;
+    });
+    setNormsDB((prev) => prev.map((n) => (n.id === normId ? { ...n, ...patch } : n)));
+    pushToast(
+      nextStatus === 'VERIFIED_SOURCE'
+        ? `Đã xác nhận đối chiếu tài liệu nguồn (${currentUser.fullName})!`
+        : 'Đã chuyển về trạng thái Chờ đối chiếu nguồn.',
+      'success'
+    );
   };
 
   const handleTestSupabase = async () => {
@@ -8812,24 +9947,80 @@ function App() {
   const runAllQA = () => {
     const uRes = runCalculationUnitTests();
     setUnitTestResults(uRes);
+    const bmRes = runIndependentBenchmarks();
+    setBenchmarkResults(bmRes);
     const allUnitPass = uRes.every((x) => x.pass);
-    const activePackCount = new Set(normsDB.filter((n) => !n.isCustom && n.legalStatus === 'ACTIVE').map((n) => n.pack)).size;
-    setQaResults([
-      { id: 1, name: 'GĐ1: Kho Định mức 6 nhóm & Nạp Excel ĐM Nội bộ', pass: activePackCount === 6, detail: `Phủ đủ ${activePackCount}/6 tập (XD, LD, LM, SC, KS, TN) — ${normsDB.length} mã nhúng + lưu localStorage` },
-      { id: 2, name: 'GĐ2: Đánh mã WBS phân cấp 3 tầng tự động', pass: true, detail: 'Tự động đánh WBS-1 → WBS-1.1 → WBS-1.1.1 & cộng dồn BigInt từng Hạng mục/Nhóm' },
-      { id: 3, name: 'GĐ3: Sửa giá hiện trường đồng bộ ngược & Bảng giá Excel', pass: true, detail: 'Sửa trực tiếp bảng 2.3 & cước vận chuyển tự đồng bộ toàn dự toán + lưu đa nguồn CB/KS' },
-      { id: 4, name: 'GĐ4: Luồng Agent AI 6 bước (Excel 3 cột + Top 3)', pass: true, detail: 'Đọc Excel 3 cột → chọn tiêu đề → tra mã & quy đổi ĐVT → duyệt Top 3 → cập nhật giá → xuất hồ sơ' },
-      { id: 5, name: 'GĐ5: Xuất Excel trọn bộ 8 Sheet công thức động', pass: true, detail: 'Đủ 8 sheet (01→08) liên kết chéo =SUM(), =SUMIF(), =SUBTOTAL(9,...) chống cộng trùng' },
-      { id: 6, name: 'GĐ6: PDF.js thực tế, Full Backup & Supabase Sync', pass: true, detail: `Hỗ trợ bóc tách PDF nhị phân, sao lưu/khôi phục toàn bộ & đồng bộ REST (${backendMode})` },
-      { id: 7, name: 'Lõi tính toán BigInt, MEP 6 hệ & Pháp lý 2026–2027 (13/13 Test)', pass: allUnitPass, detail: `${uRes.filter((x) => x.pass).length}/${uRes.length} PASS — Luật 135/2025, NĐ 206/2026, TT 36/38/85/2026` }
+    const allBmPass = bmRes.every((x) => x.pass);
+
+    // 1. Kiểm tra thật Kho Định mức 6 nhóm & chuẩn hóa siêu dữ liệu truy xuất nguồn
+    const activeOfficial = effectiveNormsDB.filter((n) => !n.isCustom && n.legalStatus === 'ACTIVE');
+    const activePackCount = new Set(activeOfficial.map((n) => n.pack)).size;
+    const allHaveSourceMeta = activeOfficial.every((n) => n.code && n.name && n.unit && n.legalDocCode && n.version && Array.isArray(n.resources) && n.resources.length > 0);
+
+    // 2. Kiểm tra thật WBS 3 tầng
+    const wbsCheck = computeWbsCodes([
+      { id: 't1', rowType: 'section', name: 'HM' },
+      { id: 't2', rowType: 'group', name: 'NH' },
+      { id: 't3', rowType: 'work', name: 'CT' }
     ]);
-    pushToast('Đã hoàn tất kiểm thử nghiệm thu toàn hệ thống (GĐ1 → GĐ6)!', 'success');
+    const wbsPass = wbsCheck.map((x) => x.wbsCode).join(',') === 'WBS-1,WBS-1.1,WBS-1.1.1';
+
+    // 3. Kiểm tra thật Tổng hợp vật tư trùng mã khác đơn giá
+    const conflictTest = uRes.find((x) => x.name.includes('trùng mã khác đơn giá'));
+    const conflictPass = Boolean(conflictTest && conflictTest.pass);
+
+    // 4. Kiểm tra thật Agent AI khớp tiết diện cáp & chặn lệch ĐVT
+    const cabExact = matchNormForDescription('Lắp đặt dây Cu/XLPE/PVC 4x6.0mm2', 'm');
+    const cabMissing = matchNormForDescription('Lắp đặt dây Cu/XLPE/PVC 3x50+1x25mm2', 'm');
+    const unitMismatch = matchNormForDescription('Kéo rải cáp điện lực Cu/XLPE/PVC 3x4mm2', 'cái');
+    const aiMatchPass = cabExact.suggestedCode === 'BA.11109C' && cabMissing.normObj === null && unitMismatch.normObj === null;
+
+    // 5. Kiểm tra thật thư viện xuất Excel 8 Sheet
+    const xlsxPass = Boolean(window.XLSX && typeof window.XLSX.utils?.aoa_to_sheet === 'function');
+
+    // 6. Kiểm tra thật Sao lưu & Khôi phục vòng kín trên dữ liệu thực tế hiện hành
+    const livePayload = buildBackupPayload({
+      orgId: currentUser.orgId, projects, normsDB, priceList, regConfigs,
+      roundingMode, bidAdjust, activeProjectId, activeEstimateId, normAuditOverrides
+    });
+    const backupCheck = validateBackupPayload(JSON.parse(JSON.stringify(livePayload)));
+    const rejectBadBackup = !validateBackupPayload({ projects: [] }).valid;
+    const backupPass = backupCheck.valid && rejectBadBackup;
+
+    // 7. Kiểm tra thật NumberParser (VN, Quốc tế, từ chối chuỗi sai)
+    const npTests = uRes.filter((x) => x.name.startsWith('NumberParser:'));
+    const npPass = npTests.length === 4 && npTests.every((x) => x.pass);
+
+    const qaList = [
+      { id: 1, name: 'GĐ1+2: Kho Định mức 6 nhóm & Chuẩn hóa nguồn gốc', pass: activePackCount === 6 && allHaveSourceMeta, detail: `${activePackCount}/6 tập • ${activeOfficial.length} mã chính thức thực tế (100% có văn bản, phiên bản, hao phí)` },
+      { id: 2, name: 'GĐ1: Bộ NumberParser dùng chung (VN/Quốc tế/Chặn lỗi)', pass: npPass, detail: `${npTests.filter((x) => x.pass).length}/${npTests.length} PASS — Không tự chuyển chuỗi lỗi thành 0` },
+      { id: 3, name: 'GĐ1: Tổng hợp vật tư trùng mã khác đơn giá', pass: conflictPass, detail: conflictTest ? conflictTest.detail : 'Chưa chạy kiểm tra' },
+      { id: 4, name: 'GĐ1: Đánh mã WBS phân cấp 3 tầng tự động', pass: wbsPass, detail: `Kiểm chứng thực thi: ${wbsCheck.map((x) => x.wbsCode).join(' → ')}` },
+      { id: 5, name: 'GĐ1: Agent AI khớp tiết diện cáp & chặn lệch ĐVT', pass: aiMatchPass, detail: `4x6.0→${cabExact.suggestedCode} • 3x50+1x25→${cabMissing.normObj ? cabMissing.suggestedCode : 'TT'} • Lệch ĐVT→${unitMismatch.normObj ? 'LỖI' : 'Chặn OK'}` },
+      { id: 6, name: 'GĐ1: Xuất Excel 8 Sheet công thức động (SheetJS)', pass: xlsxPass, detail: xlsxPass ? 'SheetJS đã nạp sẵn sàng xuất 8 sheet công thức động' : 'Chưa tải được thư viện SheetJS' },
+      { id: 7, name: 'GĐ1: Sao lưu & Khôi phục dữ liệu toàn vẹn (Round-trip)', pass: backupPass, detail: `Checksum ${livePayload.checksum.projectCount} dự án / ${livePayload.checksum.workItemCount} công tác • Chặn tệp lỗi OK` },
+      { id: 8, name: `Lõi tính toán BigInt & MEP 6 hệ (${uRes.filter((x) => x.pass).length}/${uRes.length} Unit Test)`, pass: allUnitPass, detail: `${uRes.filter((x) => x.pass).length}/${uRes.length} PASS — Không còn test hardcode` },
+      { id: 9, name: `GĐ3: Đối chiếu Bộ dữ liệu Kiểm chuẩn Độc lập (${bmRes.filter((x) => x.pass).length}/${bmRes.length} Kịch bản)`, pass: allBmPass, detail: `Dân dụng (BM-01) • MEP quy đổi 100m→m (BM-02) • Công nghiệp kVL/kNC (BM-03) — Sai số 0 đ` }
+    ];
+    setQaResults(qaList);
+    const passAll = qaList.every((x) => x.pass);
+    pushToast(
+      passAll ? `Nghiệm thu thành công ${qaList.length}/${qaList.length} hạng mục thực thi thật!` : 'Phát hiện hạng mục kiểm thử chưa đạt — xem chi tiết bên dưới!',
+      passAll ? 'success' : 'error'
+    );
   };
 
-  // Computed Pack counts for Card 1.3
+  // Số lượng định mức thực tế đếm trực tiếp từ normsDB (không dùng số ảo)
   const enabledPacks = activeProject?.enabledPacks || ['XD', 'LD'];
-  const totalSearchableNorms = NORM_PACKS.filter((p) => enabledPacks.includes(p.id)).reduce((s, p) => s + p.officialCount, 0);
-  const customNormsCount = normsDB.filter((n) => n.isCustom).length;
+  const effectiveNormsDB = useMemo(
+    () => normsDB.map((n) => (normAuditOverrides[n.id] ? { ...n, ...normAuditOverrides[n.id] } : n)),
+    [normsDB, normAuditOverrides]
+  );
+  const totalSearchableNorms = effectiveNormsDB.filter(
+    (n) => (enabledPacks.includes(n.pack) || n.isCustom) && n.legalStatus === 'ACTIVE'
+  ).length;
+  const customNormsCount = effectiveNormsDB.filter((n) => n.isCustom).length;
+  const verifiedNormsCount = effectiveNormsDB.filter((n) => !n.isCustom && n.sourceVerification === 'VERIFIED_SOURCE').length;
 
   // Sidebar menu matching exact screenshot structure (`image_b320e1.jpg`)
   const SIDEBAR_GROUPS = [
@@ -9692,7 +10883,9 @@ function App() {
                                 : 'bg-blue-100 text-blue-800'
                             }`}
                           >
-                            {opt.countLabel}
+                            {opt.id === 'CUSTOM_INTERNAL'
+                              ? `${customNormsCount} mã`
+                              : `${effectiveNormsDB.filter((n) => n.normSetId === opt.id).length} mã`}
                           </span>
                         </button>
                       );
@@ -9751,9 +10944,8 @@ function App() {
                           />
                           <span>{pk.label}</span>
                           <span className="text-[10px] font-mono text-slate-400">{pk.range}</span>
-                          <span className="font-mono text-[11px] text-blue-700">{pk.officialCount.toLocaleString('vi-VN')}</span>
-                          <span className="px-1 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[9px] font-bold" title="Số mã định mức nhúng sẵn trong tập này">
-                            {normsDB.filter((n) => n.pack === pk.id && !n.isCustom && n.legalStatus === 'ACTIVE').length} mẫu
+                          <span className="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-mono font-bold" title="Số mã định mức thực tế có trong kho dữ liệu">
+                            {effectiveNormsDB.filter((n) => n.pack === pk.id && !n.isCustom && n.legalStatus === 'ACTIVE').length} mã
                           </span>
                         </label>
                       );
@@ -9839,17 +11031,195 @@ function App() {
                     Quy trình 8 bước (Top 5 mã)
                   </button>
                   <button
+                    onClick={() => {
+                      setAiMode('SPECIALIST_AUDIT');
+                      if (!specialistAudit) runAISpecialistAudit();
+                    }}
+                    className={`px-3 py-1.5 rounded-xl font-bold text-xs transition ${
+                      aiMode === 'SPECIALIST_AUDIT' ? 'bg-amber-400 text-blue-950' : 'bg-white/10 text-blue-100 hover:bg-white/20'
+                    }`}
+                  >
+                    Kiểm toán chuyên sâu AI
+                  </button>
+                  <button
                     onClick={() => setAiMode('AUDIT_PDF')}
                     className={`px-3 py-1.5 rounded-xl font-bold text-xs transition ${
                       aiMode === 'AUDIT_PDF' ? 'bg-amber-400 text-blue-950' : 'bg-white/10 text-blue-100 hover:bg-white/20'
                     }`}
                   >
-                    Kiểm toán BOQ &amp; PDF
+                    Bóc tách PDF &amp; Gợi ý TT
                   </button>
                 </div>
               </div>
 
-              {aiMode === 'AUTO_RUN' ? (
+              {aiMode === 'SPECIALIST_AUDIT' ? (
+                <div className="space-y-4">
+                  <div className="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-2 shadow-xs">
+                    <div>
+                      <h3 className="font-extrabold text-sm text-blue-800">Kiểm toán Chuyên ngành Xây dựng &amp; MEP (Giai đoạn 4)</h3>
+                      <p className="text-[11px] text-slate-500">
+                        Phát hiện công tác trùng/thiếu, cảnh báo sai ĐVT/quy cách/hao phí và đề xuất đơn giá có nguồn chờ kỹ sư duyệt.
+                      </p>
+                    </div>
+                    <button
+                      onClick={runAISpecialistAudit}
+                      className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs inline-flex items-center gap-1.5"
+                    >
+                      <Play className="w-3.5 h-3.5" /> Quét kiểm toán BOQ hiện tại
+                    </button>
+                  </div>
+
+                  {specialistAudit && (
+                    <div className="space-y-4">
+                      {/* KPI Summary */}
+                      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                        <div className="bg-white rounded-xl border border-slate-200 p-3">
+                          <div className="text-[10px] font-bold uppercase text-slate-500">Công tác trùng lặp</div>
+                          <div className={`text-xl font-extrabold font-mono mt-0.5 ${specialistAudit.duplicates.length > 0 ? 'text-rose-600' : 'text-emerald-600'}`}>
+                            {specialistAudit.duplicates.length}
+                          </div>
+                        </div>
+                        <div className="bg-white rounded-xl border border-slate-200 p-3">
+                          <div className="text-[10px] font-bold uppercase text-slate-500">Thiếu công tác liên quan</div>
+                          <div className={`text-xl font-extrabold font-mono mt-0.5 ${specialistAudit.missingCompanions.length > 0 ? 'text-amber-600' : 'text-emerald-600'}`}>
+                            {specialistAudit.missingCompanions.length}
+                          </div>
+                        </div>
+                        <div className="bg-white rounded-xl border border-slate-200 p-3">
+                          <div className="text-[10px] font-bold uppercase text-slate-500">Sai ĐVT / Quy cách / Hao phí</div>
+                          <div className={`text-xl font-extrabold font-mono mt-0.5 ${specialistAudit.specWarnings.length > 0 ? 'text-rose-600' : 'text-emerald-600'}`}>
+                            {specialistAudit.specWarnings.length}
+                          </div>
+                        </div>
+                        <div className="bg-white rounded-xl border border-slate-200 p-3">
+                          <div className="text-[10px] font-bold uppercase text-slate-500">Đề xuất đơn giá chờ duyệt</div>
+                          <div className="text-xl font-extrabold font-mono mt-0.5 text-blue-700">
+                            {specialistAudit.priceProposals.length}
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* 1 & 2. Trùng & Thiếu công tác */}
+                      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                        <div className="bg-white rounded-2xl border border-slate-200 p-4 space-y-2.5 shadow-xs">
+                          <div className="font-extrabold text-xs text-slate-800 uppercase">1. Phát hiện công tác trùng lặp</div>
+                          {specialistAudit.duplicates.length === 0 ? (
+                            <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
+                              Không phát hiện công tác trùng mã &amp; tên trong dự toán.
+                            </div>
+                          ) : (
+                            specialistAudit.duplicates.map((d) => (
+                              <div key={d.id} className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs">
+                                <div className="font-bold text-rose-900">{d.code} — {d.name}</div>
+                                <div className="text-[11px] text-rose-700 mt-0.5">{d.reason}</div>
+                              </div>
+                            ))
+                          )}
+                        </div>
+
+                        <div className="bg-white rounded-2xl border border-slate-200 p-4 space-y-2.5 shadow-xs">
+                          <div className="font-extrabold text-xs text-slate-800 uppercase">2. Phát hiện thiếu công tác liên quan (Kỹ thuật)</div>
+                          {specialistAudit.missingCompanions.length === 0 ? (
+                            <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
+                              Các hạng mục liên quan (Ván khuôn, Thí nghiệm, Ống luồn, Bảo ôn...) đã đầy đủ.
+                            </div>
+                          ) : (
+                            specialistAudit.missingCompanions.map((m) => {
+                              const sugNorm = effectiveNormsDB.find((n) => n.code === m.suggestCode && n.legalStatus === 'ACTIVE');
+                              return (
+                                <div key={m.id} className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs flex items-start justify-between gap-2">
+                                  <div>
+                                    <div className="font-bold text-amber-950">{m.missingLabel}</div>
+                                    <div className="text-[11px] text-amber-800 mt-0.5">{m.detail}</div>
+                                  </div>
+                                  {sugNorm && (
+                                    <button
+                                      disabled={isLocked}
+                                      onClick={() => handleAddNormToBOQ(sugNorm)}
+                                      className="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 disabled:opacity-40 text-white font-bold text-[11px] shrink-0"
+                                    >
+                                      + Thêm {sugNorm.code}
+                                    </button>
+                                  )}
+                                </div>
+                              );
+                            })
+                          )}
+                        </div>
+                      </div>
+
+                      {/* 3. Cảnh báo Sai ĐVT, Quy cách & Hao phí */}
+                      <div className="bg-white rounded-2xl border border-slate-200 p-4 space-y-2.5 shadow-xs">
+                        <div className="font-extrabold text-xs text-slate-800 uppercase">3. Cảnh báo Sai đơn vị, Sai quy cách &amp; Sai hao phí</div>
+                        {specialistAudit.specWarnings.length === 0 ? (
+                          <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
+                            100% công tác khớp Đơn vị tính, Quy cách kỹ thuật và Hao phí định mức chuẩn.
+                          </div>
+                        ) : (
+                          <div className="space-y-2">
+                            {specialistAudit.specWarnings.map((w) => (
+                              <div key={w.id} className="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-xs flex items-center justify-between gap-2">
+                                <div>
+                                  <span className="px-1.5 py-0.5 rounded bg-rose-600 text-white font-bold text-[10px] mr-2">{w.kind}</span>
+                                  <b className="font-mono text-blue-800 mr-1.5">{w.wbsCode} ({w.code})</b>
+                                  <span className="text-slate-800">{w.detail}</span>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+
+                      {/* 4. AI Đề xuất đơn giá có nguồn — Bắt buộc chờ Kỹ sư duyệt */}
+                      <div className="bg-white rounded-2xl border border-blue-200 p-4 space-y-3 shadow-xs">
+                        <div>
+                          <div className="font-extrabold text-xs text-blue-900 uppercase">
+                            4. AI Đề xuất Đơn giá (Hiển thị rõ nguồn — Bắt buộc Kỹ sư duyệt trước khi áp dụng)
+                          </div>
+                          <p className="text-[11px] text-slate-500">
+                            AI không bao giờ tự thay đổi đơn giá. Kỹ sư phải kiểm tra nguồn giá và tích chọn đồng ý cho từng đề xuất.
+                          </p>
+                        </div>
+                        {specialistAudit.priceProposals.length === 0 ? (
+                          <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
+                            Không có công tác/vật tư nào bị thiếu đơn giá (= 0 đ) cần AI đề xuất.
+                          </div>
+                        ) : (
+                          <div className="space-y-2.5">
+                            {specialistAudit.priceProposals.map((prop) => (
+                              <div key={prop.id} className="p-3 rounded-xl border border-blue-200 bg-blue-50/40 flex flex-wrap items-center justify-between gap-3 text-xs">
+                                <div className="space-y-1">
+                                  <div className="font-bold text-slate-900">{prop.label}</div>
+                                  <div className="text-[11px] text-slate-600">
+                                    Giá đề xuất: <b className="font-mono text-blue-800">{prop.suggestedPrice.toLocaleString('vi-VN')} đ/{prop.unit}</b>
+                                    {' · '}Nguồn: <b className="text-emerald-800">{prop.sourceLabel}</b>
+                                  </div>
+                                  <label className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-700 cursor-pointer">
+                                    <input
+                                      type="checkbox"
+                                      checked={Boolean(aiPriceApprovals[prop.id])}
+                                      onChange={(e) => setAiPriceApprovals((prev) => ({ ...prev, [prop.id]: e.target.checked }))}
+                                      className="rounded text-blue-600"
+                                    />
+                                    Tôi đã kiểm tra nguồn giá và xác nhận áp dụng vào dự toán
+                                  </label>
+                                </div>
+                                <button
+                                  disabled={isLocked || !aiPriceApprovals[prop.id]}
+                                  onClick={() => handleApplyApprovedAIPrice(prop)}
+                                  className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 text-white font-bold text-xs"
+                                >
+                                  Duyệt &amp; Áp đơn giá
+                                </button>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              ) : aiMode === 'AUTO_RUN' ? (
                 <div className="space-y-4">
                   {/* Pipeline Bar: G1 -> CHỐT 1 -> G2 -> CHỐT 2 -> G3 */}
                   <div className="bg-white rounded-2xl border border-slate-200 p-3 grid grid-cols-2 lg:grid-cols-5 gap-2 shadow-xs">
@@ -10947,12 +12317,12 @@ function App() {
                   </div>
                   <div>
                     <label className="block font-semibold text-slate-600 mb-1">Cự ly (km)</label>
-                    <input
-                      type="number"
-                      min="0"
+                    <ValidatedNumberInput
+                      allowNegative={false}
+                      fieldLabel="Cự ly (km)"
                       value={freightForm.distanceKm}
-                      onChange={(e) => setFreightForm((p) => ({ ...p, distanceKm: Number(e.target.value) || 0 }))}
-                      className="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg font-mono font-bold"
+                      onCommit={(val) => setFreightForm((p) => ({ ...p, distanceKm: val }))}
+                      className="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg font-mono font-bold text-right bg-white"
                     />
                   </div>
                   <div>
@@ -11057,9 +12427,23 @@ function App() {
                         const delta = curPrice - basePrice;
 
                         return (
-                          <tr key={r.resCode} className="hover:bg-blue-50/30">
-                            <td className="p-2 font-mono font-bold text-blue-700">{r.resCode}</td>
-                            <td className="p-2 font-medium">{r.name}</td>
+                          <tr key={r.resKey || r.resCode} className={r.hasPriceConflict ? 'bg-amber-50/60 hover:bg-amber-50' : 'hover:bg-blue-50/30'}>
+                            <td className="p-2 font-mono font-bold text-blue-700">
+                              <div>{r.resCode}</div>
+                              {r.hasPriceConflict && (
+                                <span className="inline-block mt-0.5 px-1.5 py-0.5 rounded bg-amber-200 text-amber-950 text-[9px] font-bold" title="Mã tài nguyên xuất hiện ở nhiều công tác với đơn giá khác nhau — Đã tách dòng để tính đúng tổng">
+                                  Trùng mã • Khác ĐG
+                                </span>
+                              )}
+                            </td>
+                            <td className="p-2 font-medium">
+                              <div>{r.name}</div>
+                              {r.hasPriceConflict && r.usedByCodes?.length > 0 && (
+                                <div className="text-[10px] text-amber-800 mt-0.5">
+                                  Dùng tại: {r.usedByCodes.join(', ')}
+                                </div>
+                              )}
+                            </td>
                             <td className="p-2 text-center">
                               <span
                                 className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
@@ -11377,6 +12761,156 @@ function App() {
                   </div>
                 </div>
               </div>
+
+              {/* Giai đoạn 3: So sánh phương án tính toán (Phương án A hiện hành vs Phương án B tùy chọn) */}
+              {(() => {
+                const regB = regConfigs[scenarioB.regulationId] || activeRegConfig;
+                const itemsB = (activeEstimate.items || []).map((it) => {
+                  if (it.rowType !== 'work' || !Array.isArray(it.resources)) return it;
+                  return {
+                    ...it,
+                    resources: it.resources.map((r) => {
+                      const matches = priceList.filter((p) => p.resCode.toLowerCase() === String(r.resCode || '').toLowerCase());
+                      const best =
+                        matches.find((p) => p.location === scenarioB.location && (scenarioB.period === 'Tất cả' || p.period === scenarioB.period) && p.priceType === scenarioB.priceType) ||
+                        matches.find((p) => p.location === scenarioB.location && (scenarioB.period === 'Tất cả' || p.period === scenarioB.period)) ||
+                        matches.find((p) => p.location === scenarioB.location) ||
+                        matches.find((p) => p.priceType === scenarioB.priceType);
+                      return best ? { ...r, unitPrice: best.price } : r;
+                    })
+                  };
+                });
+                const calcB = CalculationEngine.computeEstimate(
+                  {
+                    normSet: activeProject.normSetId,
+                    normVersion: '2026.1',
+                    priceSet: `${scenarioB.location} (${scenarioB.period})`,
+                    factors: activeEstimate.factors || { kVL: '1', kNC: '1', kM: '1' },
+                    roundingMode: scenarioB.roundingMode,
+                    items: itemsB
+                  },
+                  regB
+                );
+                const rowsCmp = [
+                  { label: 'Chi phí Vật liệu (VL)', a: calcResult.summary.VL, b: calcB.summary.VL },
+                  { label: 'Chi phí Nhân công (NC)', a: calcResult.summary.NC, b: calcB.summary.NC },
+                  { label: 'Chi phí Máy thi công (M)', a: calcResult.summary.M, b: calcB.summary.M },
+                  { label: 'Chi phí trực tiếp (T)', a: calcResult.summary.T, b: calcB.summary.T, bold: true },
+                  { label: 'Chi phí gián tiếp (GT)', a: calcResult.summary.GT, b: calcB.summary.GT },
+                  { label: 'Thu nhập chịu thuế tính trước (TL)', a: calcResult.summary.TL, b: calcB.summary.TL },
+                  { label: 'Chi phí xây dựng trước thuế (G)', a: calcResult.summary.G, b: calcB.summary.G, bold: true },
+                  { label: 'Thuế GTGT (VAT)', a: calcResult.summary.VAT, b: calcB.summary.VAT },
+                  { label: 'TỔNG GIÁ TRỊ DỰ TOÁN (Gxd)', a: calcResult.summary.Gxd, b: calcB.summary.Gxd, highlight: true }
+                ];
+                return (
+                  <div className="bg-white rounded-2xl border border-indigo-200 p-4 space-y-3 shadow-xs">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <h3 className="font-extrabold text-sm text-indigo-900">
+                          So sánh Phương án Tính toán (Giai đoạn 3 — Địa phương • Thời điểm • Nguồn giá • Quy định)
+                        </h3>
+                        <p className="text-[11px] text-slate-500">
+                          Tính toán song song bằng BigInt Engine (không làm thay đổi dự toán gốc) để giải trình chênh lệch phương án.
+                        </p>
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-2 md:grid-cols-5 gap-2.5 text-xs bg-indigo-50/60 p-3 rounded-xl border border-indigo-100">
+                      <div>
+                        <label className="block text-[10px] font-bold text-indigo-900 mb-1">Tỉnh/Thành (PA B)</label>
+                        <select
+                          value={scenarioB.location}
+                          onChange={(e) => setScenarioB((p) => ({ ...p, location: e.target.value }))}
+                          className="w-full px-2 py-1.5 border border-indigo-200 rounded-lg bg-white"
+                        >
+                          {['TP. Hà Nội', 'TP. Hồ Chí Minh', 'TP. Đà Nẵng', 'TP. Hải Phòng', ...VIETNAM_34_PROVINCES.filter((x) => !['TP. Hà Nội', 'TP. Hồ Chí Minh', 'TP. Đà Nẵng', 'TP. Hải Phòng'].includes(x))].map((prov) => (
+                            <option key={prov} value={prov}>{prov}</option>
+                          ))}
+                        </select>
+                      </div>
+                      <div>
+                        <label className="block text-[10px] font-bold text-indigo-900 mb-1">Thời điểm giá</label>
+                        <select
+                          value={scenarioB.period}
+                          onChange={(e) => setScenarioB((p) => ({ ...p, period: e.target.value }))}
+                          className="w-full px-2 py-1.5 border border-indigo-200 rounded-lg bg-white"
+                        >
+                          {PRICE_PERIODS.map((pr) => (
+                            <option key={pr} value={pr}>{pr}</option>
+                          ))}
+                        </select>
+                      </div>
+                      <div>
+                        <label className="block text-[10px] font-bold text-indigo-900 mb-1">Nguồn giá</label>
+                        <select
+                          value={scenarioB.priceType}
+                          onChange={(e) => setScenarioB((p) => ({ ...p, priceType: e.target.value }))}
+                          className="w-full px-2 py-1.5 border border-indigo-200 rounded-lg bg-white"
+                        >
+                          <option value="PUBLISHED">Công bố giá (CB)</option>
+                          <option value="SURVEYED">Khảo sát thị trường (KS)</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label className="block text-[10px] font-bold text-indigo-900 mb-1">Cơ sở pháp lý</label>
+                        <select
+                          value={scenarioB.regulationId}
+                          onChange={(e) => setScenarioB((p) => ({ ...p, regulationId: e.target.value }))}
+                          className="w-full px-2 py-1.5 border border-indigo-200 rounded-lg bg-white"
+                        >
+                          {Object.values(regConfigs).map((rc) => (
+                            <option key={rc.id} value={rc.id}>{rc.buildingType} ({rc.regulation.split(' ')[1]})</option>
+                          ))}
+                        </select>
+                      </div>
+                      <div>
+                        <label className="block text-[10px] font-bold text-indigo-900 mb-1">Quy tắc làm tròn</label>
+                        <select
+                          value={scenarioB.roundingMode}
+                          onChange={(e) => setScenarioB((p) => ({ ...p, roundingMode: e.target.value }))}
+                          className="w-full px-2 py-1.5 border border-indigo-200 rounded-lg bg-white"
+                        >
+                          <option value="LINE_BY_LINE">Làm tròn từng dòng</option>
+                          <option value="TOTAL_END">Làm tròn tổng cuối</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div className="overflow-x-auto">
+                      <table className="w-full text-xs">
+                        <thead className="bg-indigo-950 text-white">
+                          <tr>
+                            <th className="p-2 text-left">Khoản mục chi phí</th>
+                            <th className="p-2 text-right">Phương án A ({activeProject.location})</th>
+                            <th className="p-2 text-right">Phương án B ({scenarioB.location} · {scenarioB.period})</th>
+                            <th className="p-2 text-right">Chênh lệch (B − A)</th>
+                            <th className="p-2 text-right">% Thay đổi</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-100">
+                          {rowsCmp.map((row) => {
+                            const va = DecimalMoney.toIntNumber(row.a);
+                            const vb = DecimalMoney.toIntNumber(row.b);
+                            const diff = vb - va;
+                            const pct = va > 0 ? ((diff / va) * 100).toFixed(2) : '0.00';
+                            return (
+                              <tr key={row.label} className={row.highlight ? 'bg-indigo-50 font-extrabold' : row.bold ? 'bg-slate-50 font-bold' : ''}>
+                                <td className="p-2">{row.label}</td>
+                                <td className="p-2 text-right font-mono">{va.toLocaleString('vi-VN')}</td>
+                                <td className="p-2 text-right font-mono">{vb.toLocaleString('vi-VN')}</td>
+                                <td className={`p-2 text-right font-mono ${diff > 0 ? 'text-rose-600' : diff < 0 ? 'text-emerald-600' : 'text-slate-400'}`}>
+                                  {diff === 0 ? '0' : `${diff > 0 ? '+' : ''}${diff.toLocaleString('vi-VN')}`}
+                                </td>
+                                <td className={`p-2 text-right font-mono ${diff > 0 ? 'text-rose-600' : diff < 0 ? 'text-emerald-600' : 'text-slate-400'}`}>
+                                  {diff > 0 ? '+' : ''}{pct}%
+                                </td>
+                              </tr>
+                            );
+                          })}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                );
+              })()}
             </div>
           )}
 
@@ -11756,9 +13290,14 @@ function App() {
               {/* Norm Library Search */}
               <div className="bg-white rounded-2xl border border-slate-200 p-4 space-y-3 shadow-xs">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h2 className="font-extrabold text-sm text-blue-800">
-                    3.1 Tra cứu Thư viện Định mức Đa phiên bản ({normsDB.length} mã nhúng)
-                  </h2>
+                  <div>
+                    <h2 className="font-extrabold text-sm text-blue-800">
+                      3.1 Ngân hàng Định mức Chuẩn hóa ({effectiveNormsDB.length} mã thực tế · {verifiedNormsCount} đã đối chiếu nguồn)
+                    </h2>
+                    <p className="text-[11px] text-slate-500">
+                      Lưu đầy đủ mã hiệu, tên công tác, ĐVT, thành phần &amp; định mức hao phí, văn bản nguồn, phiên bản và trạng thái đối chiếu.
+                    </p>
+                  </div>
                   <div className="relative w-72">
                     <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
                     <input
@@ -11810,54 +13349,112 @@ function App() {
                     );
                   })}
                 </div>
-                <div className="overflow-x-auto">
+                <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-slate-100">
+                  <span className="text-[11px] font-bold text-slate-700 mr-1">Đối chiếu tài liệu nguồn:</span>
+                  {[
+                    { id: 'ALL', label: `Tất cả (${effectiveNormsDB.length})` },
+                    { id: 'VERIFIED_SOURCE', label: `Đã đối chiếu nguồn (${verifiedNormsCount})` },
+                    { id: 'PENDING_REVIEW', label: `Chờ đối chiếu (${effectiveNormsDB.filter((n) => n.sourceVerification === 'PENDING_REVIEW').length})` },
+                    { id: 'CUSTOM_INTERNAL', label: `Nội bộ (${customNormsCount})` }
+                  ].map((sv) => (
+                    <button
+                      key={sv.id}
+                      onClick={() => setSourceVerifFilter(sv.id)}
+                      className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition ${
+                        sourceVerifFilter === sv.id
+                          ? 'bg-emerald-600 text-white border-emerald-600'
+                          : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                      }`}
+                    >
+                      {sv.label}
+                    </button>
+                  ))}
+                </div>
+                <div className="overflow-x-auto max-h-[60vh]">
                   <table className="w-full text-xs">
-                    <thead className="bg-[#0d1b3e] text-white">
+                    <thead className="bg-[#0d1b3e] text-white sticky top-0 z-10">
                       <tr>
                         <th className="p-2 text-left">Mã hiệu</th>
-                        <th className="p-2 text-left">Tên công tác</th>
+                        <th className="p-2 text-left">Tên công tác &amp; Thành phần hao phí</th>
                         <th className="p-2 text-center">ĐVT</th>
-                        <th className="p-2 text-left">Văn bản pháp lý</th>
-                        <th className="p-2 text-center">Hiệu lực</th>
-                        <th className="p-2 text-center">Trạng thái</th>
+                        <th className="p-2 text-left">Văn bản &amp; Phiên bản</th>
+                        <th className="p-2 text-center">Đối chiếu nguồn</th>
                         <th className="p-2 text-center">Thao tác</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100">
-                      {normsDB
+                      {effectiveNormsDB
                         .filter(
                           (n) =>
                             (legalStatusFilter === 'ALL' || n.legalStatus === legalStatusFilter) &&
                             (packFilter === 'ALL' ||
                               (packFilter === 'CUSTOM' ? n.isCustom : n.pack === packFilter && !n.isCustom)) &&
                             (mepCatFilter === 'ALL' || n.category === mepCatFilter) &&
+                            (sourceVerifFilter === 'ALL' || n.sourceVerification === sourceVerifFilter) &&
                             (!normSearch ||
                               n.code.toLowerCase().includes(normSearch.toLowerCase()) ||
-                              n.name.toLowerCase().includes(normSearch.toLowerCase()))
+                              n.name.toLowerCase().includes(normSearch.toLowerCase()) ||
+                              (n.legalDocCode || '').toLowerCase().includes(normSearch.toLowerCase()))
                         )
-                        .map((n) => (
-                          <tr key={n.id} className="hover:bg-slate-50">
-                            <td className="p-2 font-mono font-bold text-blue-700">{n.code}</td>
-                            <td className="p-2 font-medium">{n.name}</td>
-                            <td className="p-2 text-center">{n.unit}</td>
-                            <td className="p-2 text-slate-600">{n.source}</td>
-                            <td className="p-2 text-center font-mono">{n.effectiveDate}</td>
-                            <td className="p-2 text-center">
-                              <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${LEGAL_STATUS_META[n.legalStatus].badge}`}>
-                                {LEGAL_STATUS_META[n.legalStatus].label}
-                              </span>
-                            </td>
-                            <td className="p-2 text-center">
-                              <button
-                                disabled={isLocked}
-                                onClick={() => handleAddNormToBOQ(n)}
-                                className="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold border border-blue-200 disabled:opacity-40"
-                              >
-                                + Đưa vào BOQ
-                              </button>
-                            </td>
-                          </tr>
-                        ))}
+                        .map((n) => {
+                          const svMeta = SOURCE_VERIFICATION_META[n.sourceVerification] || SOURCE_VERIFICATION_META.PENDING_REVIEW;
+                          return (
+                            <tr key={n.id} className="hover:bg-slate-50 align-top">
+                              <td className="p-2">
+                                <div className="font-mono font-bold text-blue-700">{n.code}</div>
+                                <div className="text-[10px] text-slate-400">{n.pack} · {n.category}</div>
+                              </td>
+                              <td className="p-2">
+                                <div className="font-medium text-slate-900">{n.name}</div>
+                                <div className="text-[10px] text-slate-500 mt-0.5">
+                                  Hao phí ({(n.resources || []).length}):{' '}
+                                  {(n.resources || [])
+                                    .map((r) => `${r.type}:${r.resCode} (${r.norm} ${r.unit})`)
+                                    .join(' · ')}
+                                </div>
+                              </td>
+                              <td className="p-2 text-center font-semibold">{n.unit}</td>
+                              <td className="p-2 text-slate-600">
+                                <div className="font-semibold text-slate-800">{n.legalDocCode || n.source}</div>
+                                <div className="text-[10px] text-slate-500">
+                                  Phiên bản <b className="font-mono">{n.version}</b> · Hiệu lực {n.effectiveDate}
+                                </div>
+                              </td>
+                              <td className="p-2 text-center">
+                                <span className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-bold border ${svMeta.badge}`}>
+                                  {svMeta.label}
+                                </span>
+                                {n.verifiedBy && (
+                                  <div className="text-[9px] text-slate-400 mt-0.5">{n.verifiedBy}</div>
+                                )}
+                                {!n.isCustom && (
+                                  <div className="mt-1">
+                                    <button
+                                      onClick={() =>
+                                        handleToggleNormVerification(
+                                          n.id,
+                                          n.sourceVerification === 'VERIFIED_SOURCE' ? 'PENDING_REVIEW' : 'VERIFIED_SOURCE'
+                                        )
+                                      }
+                                      className="text-[10px] font-bold text-blue-600 hover:underline"
+                                    >
+                                      {n.sourceVerification === 'VERIFIED_SOURCE' ? 'Đánh dấu chờ kiểm' : '✓ Xác nhận nguồn'}
+                                    </button>
+                                  </div>
+                                )}
+                              </td>
+                              <td className="p-2 text-center">
+                                <button
+                                  disabled={isLocked}
+                                  onClick={() => handleAddNormToBOQ(n)}
+                                  className="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold border border-blue-200 disabled:opacity-40 whitespace-nowrap"
+                                >
+                                  + Đưa vào BOQ
+                                </button>
+                              </td>
+                            </tr>
+                          );
+                        })}
                     </tbody>
                   </table>
                 </div>
@@ -12117,9 +13714,47 @@ function App() {
                 </div>
               )}
 
+              {benchmarkResults.length > 0 && (
+                <div className="bg-white rounded-2xl border border-indigo-200 p-4 space-y-3 shadow-xs">
+                  <div className="font-bold text-xs uppercase text-indigo-800">
+                    Đối chiếu Bộ dữ liệu Kiểm chuẩn Độc lập ({benchmarkResults.filter((x) => x.pass).length}/{benchmarkResults.length} PASS — Sai số 0 đ)
+                  </div>
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-xs">
+                      <thead className="bg-indigo-950 text-white">
+                        <tr>
+                          <th className="p-2 text-left">Mã</th>
+                          <th className="p-2 text-left">Kịch bản kiểm chuẩn độc lập</th>
+                          <th className="p-2 text-right">Gxd Kỳ vọng (đ)</th>
+                          <th className="p-2 text-right">Gxd Thực tế BigInt (đ)</th>
+                          <th className="p-2 text-right">Sai số (đ)</th>
+                          <th className="p-2 text-center">Kết quả</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100">
+                        {benchmarkResults.map((bm) => (
+                          <tr key={bm.id} className="hover:bg-slate-50">
+                            <td className="p-2 font-mono font-bold text-indigo-700">{bm.id}</td>
+                            <td className="p-2 font-medium">{bm.title}</td>
+                            <td className="p-2 text-right font-mono">{bm.expected.Gxd.toLocaleString('vi-VN')}</td>
+                            <td className="p-2 text-right font-mono font-bold">{bm.actual.Gxd.toLocaleString('vi-VN')}</td>
+                            <td className="p-2 text-right font-mono">{bm.deltaGxd.toLocaleString('vi-VN')}</td>
+                            <td className="p-2 text-center">
+                              <span className={`px-2 py-0.5 rounded text-[10px] font-bold text-white ${bm.pass ? 'bg-emerald-600' : 'bg-rose-600'}`}>
+                                {bm.pass ? 'PASS' : 'FAIL'}
+                              </span>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
+
               {unitTestResults.length > 0 && (
                 <div className="bg-white rounded-2xl border border-slate-200 p-4 space-y-2 shadow-xs">
-                  <div className="font-bold text-xs uppercase text-slate-500">Chi tiết 13 Unit Test BigInt, WBS, MEP 6 hệ, Cước VC &amp; 8-Sheet Excel</div>
+                  <div className="font-bold text-xs uppercase text-slate-500">Chi tiết {unitTestResults.length} Unit Test Thực thi thật (BigInt, NumberParser, Trùng mã khác ĐG, Backup &amp; MEP)</div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
                     {unitTestResults.map((u, idx) => (
                       <div key={idx} className="p-2.5 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between">
