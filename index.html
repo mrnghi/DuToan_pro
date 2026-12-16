@@ -9149,6 +9149,46 @@ function App() {
     );
   };
 
+  // Khớp lại mã toàn bộ BOQ hiện tại bằng thuật toán V2.9.6 (sửa các dòng đã bị gán sai từ bản cũ lưu trong localStorage)
+  const handleRematchCurrentBOQ = () => {
+    if (isLocked || !activeEstimate) {
+      pushToast('Dự toán đã phê duyệt (APPROVED) hoặc tài khoản chỉ có quyền Xem!', 'error');
+      return;
+    }
+    let updatedCount = 0;
+    let movedToTTCount = 0;
+    mutateEstimateItems((items) =>
+      items.map((it) => {
+        if (it.rowType !== 'work') return it;
+        const m = matchNormForDescription(it.name, it.unit);
+        const unitOk = Boolean(m.normObj && areUnitsCompatible(m.normObj.unit, it.unit));
+        if (unitOk && m.normObj) {
+          if (it.code !== m.normObj.code) updatedCount++;
+          return {
+            ...it,
+            code: m.normObj.code,
+            normUnit: m.normObj.unit,
+            resources: m.normObj.resources.map((r) => ({ ...r, factor: 1 })),
+            manualPrices: undefined
+          };
+        } else {
+          if (it.code !== 'TT') movedToTTCount++;
+          return {
+            ...it,
+            code: 'TT',
+            normUnit: it.unit,
+            resources: [],
+            manualPrices: { vl: 0, nc: 0, m: 0 }
+          };
+        }
+      })
+    );
+    pushToast(
+      `Đã khớp lại toàn bộ BOQ theo thuật toán V2.9.6: cập nhật ${updatedCount} mã đúng quy cách, chuyển ${movedToTTCount} dòng chưa khớp về TT.`,
+      'success'
+    );
+  };
+
   const handleApplyAISuggestion = (sug) => {
     if (isLocked) {
       pushToast('Dự toán đã phê duyệt (APPROVED)!', 'error');
@@ -12032,6 +12072,14 @@ function App() {
                     className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold"
                   >
                     Nạp Excel mẫu
+                  </button>
+                  <button
+                    disabled={isLocked}
+                    onClick={handleRematchCurrentBOQ}
+                    className="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 disabled:opacity-40 text-white font-semibold inline-flex items-center gap-1.5"
+                    title="Chạy lại thuật toán khớp mã cáp điện & quy cách V2.9.6 cho toàn bộ dòng BOQ đang mở (kể cả dữ liệu cũ trong localStorage)"
+                  >
+                    <Sparkles className="w-3.5 h-3.5" /> Khớp lại mã BOQ (V2.9.6)
                   </button>
                 </div>
               </div>
