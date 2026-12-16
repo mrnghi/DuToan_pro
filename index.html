@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DỰ TOÁN VN_AI PRO V2.9.3 — Pháp lý 2026–2027 • Agent AI 8 Bước • BigInt Engine</title>
+  <title>DỰ TOÁN VN_AI PRO V2.9.4 — Pháp lý 2026–2027 • Agent AI 8 Bước • BigInt Engine</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script crossorigin src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
   <script crossorigin src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
@@ -18,7 +18,7 @@
 <body class="bg-[#f1f5f9]">
   <div id="root">
     <div id="boot-status" style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-family:system-ui,sans-serif;color:#1e3a8a;font-weight:700;padding:24px;text-align:center;">
-      <div>Đang khởi động Dự Toán VN_AI Pro Enterprise V2.9.3...</div>
+      <div>Đang khởi động Dự Toán VN_AI Pro Enterprise V2.9.4...</div>
       <div id="boot-detail" style="font-size:12px;color:#64748b;font-weight:500;">Đang tải thư viện React &amp; Babel từ CDN...</div>
     </div>
   </div>
@@ -264,11 +264,23 @@ const UNIT_BASE_REGISTRY = {
   m2: { group: 'AREA', base: 1 }, '10m2': { group: 'AREA', base: 10 }, '100m2': { group: 'AREA', base: 100 }, ha: { group: 'AREA', base: 10000 },
   m3: { group: 'VOLUME', base: 1 }, '10m3': { group: 'VOLUME', base: 10 }, '100m3': { group: 'VOLUME', base: 100 },
   kg: { group: 'WEIGHT', base: 1 }, '100kg': { group: 'WEIGHT', base: 100 }, tấn: { group: 'WEIGHT', base: 1000 }, '1tấn': { group: 'WEIGHT', base: 1000 },
-  cái: { group: 'COUNT', base: 1 }, '10cái': { group: 'COUNT', base: 10 }, '100cái': { group: 'COUNT', base: 100 },
+  cái: { group: 'PIECE', base: 1 }, '10cái': { group: 'PIECE', base: 10 }, '100cái': { group: 'PIECE', base: 100 },
   viên: { group: 'BRICK', base: 1 }, '1000viên': { group: 'BRICK', base: 1000 },
-  bộ: { group: 'COUNT', base: 1 }, tủ: { group: 'COUNT', base: 1 }, điểm: { group: 'COUNT', base: 1 },
-  cọc: { group: 'COUNT', base: 1 }, thang: { group: 'COUNT', base: 1 }, máy: { group: 'COUNT', base: 1 },
-  tổ: { group: 'COUNT', base: 1 }, bình: { group: 'COUNT', base: 1 }, hệ: { group: 'COUNT', base: 1 }, cây: { group: 'COUNT', base: 1 }, bơm: { group: 'COUNT', base: 1 }
+  bộ: { group: 'SET', base: 1 },
+  tủ: { group: 'CABINET', base: 1 },
+  tổ: { group: 'UNIT_SET', base: 1 },
+  hệ: { group: 'SYSTEM', base: 1 },
+  máy: { group: 'MACHINE', base: 1 },
+  bơm: { group: 'PUMP', base: 1 },
+  thang: { group: 'ELEVATOR', base: 1 },
+  cọc: { group: 'PILE', base: 1 },
+  điểm: { group: 'POINT', base: 1 },
+  bình: { group: 'CYLINDER', base: 1 },
+  cây: { group: 'STICK', base: 1 },
+  mũi: { group: 'HOLE', base: 1 },
+  mẫu: { group: 'SAMPLE', base: 1 },
+  mẻ: { group: 'BATCH', base: 1 },
+  chukỳ: { group: 'CYCLE', base: 1 }
 };
 
 function normalizeUnitStr(u) {
@@ -795,7 +807,11 @@ const CalculationEngine = {
     const computedItemsRaw = wbsItems.map((item) => {
       if (item.rowType === 'section' || item.rowType === 'group') return { ...item, amtTotal: ZERO };
       const qty = DecimalMoney.from(item.quantity || 0);
-      const convFactor = item.unitConversionFactor
+      const unitCompatible = !item.normUnit || !item.unit || areUnitsCompatible(item.normUnit, item.unit);
+      const unitError = unitCompatible ? null : `Khác ĐVT với định mức (ĐM: "${item.normUnit}" ≠ BOQ: "${item.unit}") — Không gắn đơn giá`;
+      const convFactor = !unitCompatible
+        ? ZERO
+        : item.unitConversionFactor
         ? DecimalMoney.from(item.unitConversionFactor)
         : getUnitConversionFactor(item.normUnit || item.unit, item.unit);
 
@@ -803,42 +819,42 @@ const CalculationEngine = {
       let unitNC = ZERO;
       let unitM = ZERO;
 
-      const computedResources = (item.resources || []).map((r) => {
-        const effectiveNorm = DecimalMoney.mul(
-          DecimalMoney.mul(DecimalMoney.from(r.norm || 0), DecimalMoney.from(r.factor || 1)),
-          convFactor
-        );
-        const unitPrice = DecimalMoney.from(r.unitPrice || 0);
-        const groupK = r.type === 'NC' ? kNC : r.type === 'M' ? kM : kVL;
-        const costPerBoqUnit = DecimalMoney.mul(DecimalMoney.mul(effectiveNorm, unitPrice), groupK);
+      const computedResources = !unitCompatible
+        ? []
+        : (item.resources || []).map((r) => {
+            const effectiveNorm = DecimalMoney.mul(
+              DecimalMoney.mul(DecimalMoney.from(r.norm || 0), DecimalMoney.from(r.factor || 1)),
+              convFactor
+            );
+            const unitPrice = DecimalMoney.from(r.unitPrice || 0);
+            const groupK = r.type === 'NC' ? kNC : r.type === 'M' ? kM : kVL;
+            const costPerBoqUnit = DecimalMoney.mul(DecimalMoney.mul(effectiveNorm, unitPrice), groupK);
 
-        if (r.type === 'VL') unitVL = DecimalMoney.add(unitVL, costPerBoqUnit);
-        else if (r.type === 'NC') unitNC = DecimalMoney.add(unitNC, costPerBoqUnit);
-        else if (r.type === 'M') unitM = DecimalMoney.add(unitM, costPerBoqUnit);
+            if (r.type === 'VL') unitVL = DecimalMoney.add(unitVL, costPerBoqUnit);
+            else if (r.type === 'NC') unitNC = DecimalMoney.add(unitNC, costPerBoqUnit);
+            else if (r.type === 'M') unitM = DecimalMoney.add(unitM, costPerBoqUnit);
 
-        const totalResQty = DecimalMoney.mul(qty, effectiveNorm);
-        const totalResAmt = DecimalMoney.roundHalfUpInt(DecimalMoney.mul(DecimalMoney.mul(totalResQty, unitPrice), groupK));
+            const totalResQty = DecimalMoney.mul(qty, effectiveNorm);
+            const totalResAmt = DecimalMoney.roundHalfUpInt(DecimalMoney.mul(DecimalMoney.mul(totalResQty, unitPrice), groupK));
 
-        if (!resourceTotalsMap.has(r.resCode)) {
-          resourceTotalsMap.set(r.resCode, {
-            resCode: r.resCode,
-            name: r.name,
-            type: r.type,
-            unit: r.unit,
-            unitPrice,
-            totalQty: ZERO,
-            totalAmt: ZERO
+            if (!resourceTotalsMap.has(r.resCode)) {
+              resourceTotalsMap.set(r.resCode, {
+                resCode: r.resCode,
+                name: r.name,
+                type: r.type,
+                unit: r.unit,
+                unitPrice,
+                totalQty: ZERO,
+                totalAmt: ZERO
+              });
+            }
+            const agg = resourceTotalsMap.get(r.resCode);
+            agg.totalQty = DecimalMoney.add(agg.totalQty, totalResQty);
+            agg.totalAmt = DecimalMoney.add(agg.totalAmt, totalResAmt);
+
+            return { ...r, convFactor, effectiveNorm, costPerBoqUnit, totalResQty, totalResAmt };
           });
-        }
-        const agg = resourceTotalsMap.get(r.resCode);
-        agg.totalQty = DecimalMoney.add(agg.totalQty, totalResQty);
-        agg.totalAmt = DecimalMoney.add(agg.totalAmt, totalResAmt);
 
-        return { ...r, convFactor, effectiveNorm, costPerBoqUnit, totalResQty, totalResAmt };
-      });
-
-      const unitCompatible = !item.normUnit || !item.unit || areUnitsCompatible(item.normUnit, item.unit);
-      const unitError = unitCompatible ? null : `Lệch nhóm ĐVT: Định mức "${item.normUnit}" ≠ BOQ "${item.unit}"`;
       if (!unitCompatible) {
         unitVL = ZERO;
         unitNC = ZERO;
@@ -3006,6 +3022,310 @@ const INITIAL_NORMS_DB = [
       { resCode: 'VL.CAP3X25', name: 'Cáp điện Cu/XLPE/PVC 3x2,5mm2 (Cadivi)', type: 'VL', unit: 'm', norm: 102, unitPrice: 29500 },
       { resCode: 'VL.PVC20', name: 'Ống luồn dây điện PVC D20', type: 'VL', unit: 'm', norm: 103, unitPrice: 11500 },
       { resCode: 'NC.EL40', name: 'Nhân công lắp đặt điện bậc 4,0/7', type: 'NC', unit: 'công', norm: 4.2, unitPrice: 350000 }
+    ]
+  },
+  {
+    id: 'n-38-ba11001',
+    code: 'BA.11001',
+    pack: 'LD',
+    normSetId: 'DM38_2026',
+    name: 'Kéo rải dây điện đơn Cu/PVC (CV) 1x1,5mm2 trong ống bảo vệ PVC',
+    unit: '100m',
+    category: 'Điện',
+    source: 'Thông tư 38/2026/TT-BXD (Phụ lục III — Hệ thống Điện)',
+    effectiveDate: '01/07/2026',
+    legalStatus: 'ACTIVE',
+    version: '2026.1',
+    status: 'OFFICIAL_VERIFIED',
+    isCustom: false,
+    resources: [
+      { resCode: 'VL.CV1X15', name: 'Dây điện đơn Cu/PVC 1x1,5mm2 (Cadivi)', type: 'VL', unit: 'm', norm: 102, unitPrice: 6800 },
+      { resCode: 'NC.EL40', name: 'Nhân công lắp đặt điện bậc 4,0/7', type: 'NC', unit: 'công', norm: 2.1, unitPrice: 350000 }
+    ]
+  },
+  {
+    id: 'n-38-ba11002',
+    code: 'BA.11002',
+    pack: 'LD',
+    normSetId: 'DM38_2026',
+    name: 'Kéo rải dây điện đơn Cu/PVC (CV) 1x2,5mm2 trong ống bảo vệ PVC',
+    unit: '100m',
+    category: 'Điện',
+    source: 'Thông tư 38/2026/TT-BXD (Phụ lục III — Hệ thống Điện)',
+    effectiveDate: '01/07/2026',
+    legalStatus: 'ACTIVE',
+    version: '2026.1',
+    status: 'OFFICIAL_VERIFIED',
+    isCustom: false,
+    resources: [
+      { resCode: 'VL.CV1X25', name: 'Dây điện đơn Cu/PVC 1x2,5mm2 (Cadivi)', type: 'VL', unit: 'm', norm: 102, unitPrice: 10500 },
+      { resCode: 'NC.EL40', name: 'Nhân công lắp đặt điện bậc 4,0/7', type: 'NC', unit: 'công', norm: 2.4, unitPrice: 350000 }
+    ]
+  },
+  {
+    id: 'n-38-ba11003',
+    code: 'BA.11003',
+    pack: 'LD',
+    normSetId: 'DM38_2026',
+    name: 'Kéo rải dây điện đơn Cu/PVC (CV) 1x4mm2 trong ống bảo vệ PVC',
+    unit: '100m',
+    category: 'Điện',
+    source: 'Thông tư 38/2026/TT-BXD (Phụ lục III — Hệ thống Điện)',
+    effectiveDate: '01/07/2026',
+    legalStatus: 'ACTIVE',
+    version: '2026.1',
+    status: 'OFFICIAL_VERIFIED',
+    isCustom: false,
+    resources: [
+      { resCode: 'VL.CV1X4', name: 'Dây điện đơn Cu/PVC 1x4mm2 (Cadivi)', type: 'VL', unit: 'm', norm: 102, unitPrice: 16200 },
+      { resCode: 'NC.EL40', name: 'Nhân công lắp đặt điện bậc 4,0/7', type: 'NC', unit: 'công', norm: 2.7, unitPrice: 350000 }
+    ]
+  },
+  {
+    id: 'n-38-ba11004',
+    code: 'BA.11004',
+    pack: 'LD',
+    normSetId: 'DM38_2026',
+    name: 'Kéo rải dây điện đơn Cu/PVC (CV) 1x6mm2 trong ống bảo vệ PVC',
+    unit: '100m',
+    category: 'Điện',
+    source: 'Thông tư 38/2026/TT-BXD (Phụ lục III — Hệ thống Điện)',
+    effectiveDate: '01/07/2026',
+    legalStatus: 'ACTIVE',
+    version: '2026.1',
+    status: 'OFFICIAL_VERIFIED',
+    isCustom: false,
+    resources: [
+      { resCode: 'VL.CV1X6', name: 'Dây điện đơn Cu/PVC 1x6mm2 (Cadivi)', type: 'VL', unit: 'm', norm: 102, unitPrice: 23800 },
+      { resCode: 'NC.EL40', name: 'Nhân công lắp đặt điện bậc 4,0/7', type: 'NC', unit: 'công', norm: 3.1, unitPrice: 350000 }
+    ]
+  },
+  {
+    id: 'n-38-ba11102',
+    code: 'BA.11102',
+    pack: 'LD',
+    normSetId: 'DM38_2026',
+    name: 'Kéo rải cáp điện lực Cu/XLPE/PVC (CVV/CXV) 2x1,5mm2 cấp nguồn chiếu sáng',
+    unit: '100m',
+    category: 'Điện',
+    source: 'Thông tư 38/2026/TT-BXD (Phụ lục III — Hệ thống Điện)',
+    effectiveDate: '01/07/2026',
+    legalStatus: 'ACTIVE',
+    version: '2026.1',
+    status: 'OFFICIAL_VERIFIED',
+    isCustom: false,
+    resources: [
+      { resCode: 'VL.CAP2X15', name: 'Cáp điện Cu/XLPE/PVC 2x1,5mm2 (Cadivi)', type: 'VL', unit: 'm', norm: 102, unitPrice: 14800 },
+      { resCode: 'NC.EL40', name: 'Nhân công lắp đặt điện bậc 4,0/7', type: 'NC', unit: 'công', norm: 3.2, unitPrice: 350000 }
+    ]
+  },
+  {
+    id: 'n-38-ba11103',
+    code: 'BA.11103',
+    pack: 'LD',
+    normSetId: 'DM38_2026',
+    name: 'Kéo rải cáp điện lực Cu/XLPE/PVC (CVV/CXV) 2x2,5mm2 cấp nguồn ổ cắm/chiếu sáng',
+    unit: '100m',
+    category: 'Điện',
+    source: 'Thông tư 38/2026/TT-BXD (Phụ lục III — Hệ thống Điện)',
+    effectiveDate: '01/07/2026',
+    legalStatus: 'ACTIVE',
+    version: '2026.1',
+    status: 'OFFICIAL_VERIFIED',
+    isCustom: false,
+    resources: [
+      { resCode: 'VL.CAP2X25', name: 'Cáp điện Cu/XLPE/PVC 2x2,5mm2 (Cadivi)', type: 'VL', unit: 'm', norm: 102, unitPrice: 22500 },
+      { resCode: 'NC.EL40', name: 'Nhân công lắp đặt điện bậc 4,0/7', type: 'NC', unit: 'công', norm: 3.6, unitPrice: 350000 }
+    ]
+  },
+  {
+    id: 'n-38-ba11104',
+    code: 'BA.11104',
+    pack: 'LD',
+    normSetId: 'DM38_2026',
+    name: 'Kéo rải cáp điện lực Cu/XLPE/PVC (CVV/CXV) 3x1,5mm2 cấp nguồn chiếu sáng',
+    unit: '100m',
+    category: 'Điện',
+    source: 'Thông tư 38/2026/TT-BXD (Phụ lục III — Hệ thống Điện)',
+    effectiveDate: '01/07/2026',
+    legalStatus: 'ACTIVE',
+    version: '2026.1',
+    status: 'OFFICIAL_VERIFIED',
+    isCustom: false,
+    resources: [
+      { resCode: 'VL.CAP3X15', name: 'Cáp điện Cu/XLPE/PVC 3x1,5mm2 (Cadivi)', type: 'VL', unit: 'm', norm: 102, unitPrice: 19800 },
+      { resCode: 'NC.EL40', name: 'Nhân công lắp đặt điện bậc 4,0/7', type: 'NC', unit: 'công', norm: 3.8, unitPrice: 350000 }
+    ]
+  },
+  {
+    id: 'n-38-ba11201',
+    code: 'BA.11201',
+    pack: 'LD',
+    normSetId: 'DM38_2026',
+    name: 'Kéo rải cáp điện lực Cu/XLPE/PVC (CXV) 4x10mm2 trên thang máng cáp/ống bảo vệ',
+    unit: '100m',
+    category: 'Điện',
+    source: 'Thông tư 38/2026/TT-BXD (Phụ lục III — Hệ thống Điện)',
+    effectiveDate: '01/07/2026',
+    legalStatus: 'ACTIVE',
+    version: '2026.1',
+    status: 'OFFICIAL_VERIFIED',
+    isCustom: false,
+    resources: [
+      { resCode: 'VL.CAP4X10', name: 'Cáp điện lực Cu/XLPE/PVC 4x10mm2 (Cadivi)', type: 'VL', unit: 'm', norm: 102, unitPrice: 128000 },
+      { resCode: 'NC.EL40', name: 'Nhân công lắp đặt điện bậc 4,0/7', type: 'NC', unit: 'công', norm: 8.6, unitPrice: 350000 }
+    ]
+  },
+  {
+    id: 'n-38-ba11202',
+    code: 'BA.11202',
+    pack: 'LD',
+    normSetId: 'DM38_2026',
+    name: 'Kéo rải cáp điện lực Cu/XLPE/PVC (CXV) 4x16mm2 trên thang máng cáp/ống bảo vệ',
+    unit: '100m',
+    category: 'Điện',
+    source: 'Thông tư 38/2026/TT-BXD (Phụ lục III — Hệ thống Điện)',
+    effectiveDate: '01/07/2026',
+    legalStatus: 'ACTIVE',
+    version: '2026.1',
+    status: 'OFFICIAL_VERIFIED',
+    isCustom: false,
+    resources: [
+      { resCode: 'VL.CAP4X16', name: 'Cáp điện lực Cu/XLPE/PVC 4x16mm2 (Cadivi)', type: 'VL', unit: 'm', norm: 102, unitPrice: 196000 },
+      { resCode: 'NC.EL40', name: 'Nhân công lắp đặt điện bậc 4,0/7', type: 'NC', unit: 'công', norm: 10.5, unitPrice: 350000 }
+    ]
+  },
+  {
+    id: 'n-38-ba11202b',
+    code: 'BA.11202B',
+    pack: 'LD',
+    normSetId: 'DM38_2026',
+    name: 'Kéo rải cáp điện lực Cu/XLPE/PVC (CXV) 4x25mm2 trục chính trên thang máng cáp',
+    unit: '100m',
+    category: 'Điện',
+    source: 'Thông tư 38/2026/TT-BXD (Phụ lục III — Hệ thống Điện)',
+    effectiveDate: '01/07/2026',
+    legalStatus: 'ACTIVE',
+    version: '2026.1',
+    status: 'OFFICIAL_VERIFIED',
+    isCustom: false,
+    resources: [
+      { resCode: 'VL.CAP4X25', name: 'Cáp điện lực Cu/XLPE/PVC 4x25mm2 (Cadivi)', type: 'VL', unit: 'm', norm: 102, unitPrice: 298000 },
+      { resCode: 'NC.EL40', name: 'Nhân công lắp đặt điện bậc 4,0/7', type: 'NC', unit: 'công', norm: 12.8, unitPrice: 350000 }
+    ]
+  },
+  {
+    id: 'n-38-ba11202c',
+    code: 'BA.11202C',
+    pack: 'LD',
+    normSetId: 'DM38_2026',
+    name: 'Kéo rải cáp điện lực Cu/XLPE/PVC (CXV) 4x35mm2 trục chính trên thang máng cáp',
+    unit: '100m',
+    category: 'Điện',
+    source: 'Thông tư 38/2026/TT-BXD (Phụ lục III — Hệ thống Điện)',
+    effectiveDate: '01/07/2026',
+    legalStatus: 'ACTIVE',
+    version: '2026.1',
+    status: 'OFFICIAL_VERIFIED',
+    isCustom: false,
+    resources: [
+      { resCode: 'VL.CAP4X35', name: 'Cáp điện lực Cu/XLPE/PVC 4x35mm2 (Cadivi)', type: 'VL', unit: 'm', norm: 102, unitPrice: 412000 },
+      { resCode: 'NC.EL40', name: 'Nhân công lắp đặt điện bậc 4,0/7', type: 'NC', unit: 'công', norm: 14.6, unitPrice: 350000 }
+    ]
+  },
+  {
+    id: 'n-38-ba11205',
+    code: 'BA.11205',
+    pack: 'LD',
+    normSetId: 'DM38_2026',
+    name: 'Kéo rải cáp điện lực Cu/XLPE/PVC (CXV) 4x70mm2 trục chính trên thang máng cáp',
+    unit: '100m',
+    category: 'Điện',
+    source: 'Thông tư 38/2026/TT-BXD (Phụ lục III — Hệ thống Điện)',
+    effectiveDate: '01/07/2026',
+    legalStatus: 'ACTIVE',
+    version: '2026.1',
+    status: 'OFFICIAL_VERIFIED',
+    isCustom: false,
+    resources: [
+      { resCode: 'VL.CAP4X70', name: 'Cáp điện lực Cu/XLPE/PVC 4x70mm2 (Cadivi)', type: 'VL', unit: 'm', norm: 102, unitPrice: 745000 },
+      { resCode: 'NC.EL45', name: 'Nhân công lắp đặt điện bậc 4,5/7', type: 'NC', unit: 'công', norm: 19.2, unitPrice: 380000 }
+    ]
+  },
+  {
+    id: 'n-38-ba11208',
+    code: 'BA.11208',
+    pack: 'LD',
+    normSetId: 'DM38_2026',
+    name: 'Kéo rải cáp điện lực Cu/XLPE/PVC (CXV) 4x120mm2 trục chính tủ phân phối',
+    unit: '100m',
+    category: 'Điện',
+    source: 'Thông tư 38/2026/TT-BXD (Phụ lục III — Hệ thống Điện)',
+    effectiveDate: '01/07/2026',
+    legalStatus: 'ACTIVE',
+    version: '2026.1',
+    status: 'OFFICIAL_VERIFIED',
+    isCustom: false,
+    resources: [
+      { resCode: 'VL.CAP4X120', name: 'Cáp điện lực Cu/XLPE/PVC 4x120mm2 (Cadivi)', type: 'VL', unit: 'm', norm: 102, unitPrice: 1245000 },
+      { resCode: 'NC.EL45', name: 'Nhân công lắp đặt điện bậc 4,5/7', type: 'NC', unit: 'công', norm: 24.5, unitPrice: 380000 }
+    ]
+  },
+  {
+    id: 'n-38-ba11300a',
+    code: 'BA.11300A',
+    pack: 'LD',
+    normSetId: 'DM38_2026',
+    name: 'Kéo rải cáp điện chống cháy FR Cu/Mica/XLPE/FR-PVC 2x1,5mm2 cho hệ thống báo cháy/PCCC',
+    unit: '100m',
+    category: 'Điện',
+    source: 'Thông tư 38/2026/TT-BXD (Phụ lục III — Hệ thống Điện)',
+    effectiveDate: '01/07/2026',
+    legalStatus: 'ACTIVE',
+    version: '2026.1',
+    status: 'OFFICIAL_VERIFIED',
+    isCustom: false,
+    resources: [
+      { resCode: 'VL.CAPFR2X15', name: 'Cáp chống cháy FR 2x1,5mm2 (Cadivi/Taya)', type: 'VL', unit: 'm', norm: 102, unitPrice: 28500 },
+      { resCode: 'NC.EL40', name: 'Nhân công lắp đặt điện bậc 4,0/7', type: 'NC', unit: 'công', norm: 3.6, unitPrice: 350000 }
+    ]
+  },
+  {
+    id: 'n-38-ba11300b',
+    code: 'BA.11300B',
+    pack: 'LD',
+    normSetId: 'DM38_2026',
+    name: 'Kéo rải cáp điện chống cháy FR Cu/Mica/XLPE/FR-PVC 3x2,5mm2 cho hệ thống chiếu sáng sự cố',
+    unit: '100m',
+    category: 'Điện',
+    source: 'Thông tư 38/2026/TT-BXD (Phụ lục III — Hệ thống Điện)',
+    effectiveDate: '01/07/2026',
+    legalStatus: 'ACTIVE',
+    version: '2026.1',
+    status: 'OFFICIAL_VERIFIED',
+    isCustom: false,
+    resources: [
+      { resCode: 'VL.CAPFR3X25', name: 'Cáp chống cháy FR 3x2,5mm2 (Cadivi/Taya)', type: 'VL', unit: 'm', norm: 102, unitPrice: 46500 },
+      { resCode: 'NC.EL40', name: 'Nhân công lắp đặt điện bậc 4,0/7', type: 'NC', unit: 'công', norm: 4.5, unitPrice: 350000 }
+    ]
+  },
+  {
+    id: 'n-38-ba11300c',
+    code: 'BA.11300C',
+    pack: 'LD',
+    normSetId: 'DM38_2026',
+    name: 'Kéo rải cáp điện chống cháy FR Cu/Mica/XLPE/FR-PVC 4x16mm2 cấp nguồn hệ thống ưu tiên PCCC',
+    unit: '100m',
+    category: 'Điện',
+    source: 'Thông tư 38/2026/TT-BXD (Phụ lục III — Hệ thống Điện)',
+    effectiveDate: '01/07/2026',
+    legalStatus: 'ACTIVE',
+    version: '2026.1',
+    status: 'OFFICIAL_VERIFIED',
+    isCustom: false,
+    resources: [
+      { resCode: 'VL.CAPFR4X16', name: 'Cáp chống cháy FR 4x16mm2 (Cadivi/Taya)', type: 'VL', unit: 'm', norm: 102, unitPrice: 268000 },
+      { resCode: 'NC.EL40', name: 'Nhân công lắp đặt điện bậc 4,0/7', type: 'NC', unit: 'công', norm: 11.4, unitPrice: 350000 }
     ]
   },
   {
@@ -6084,18 +6404,20 @@ function App() {
         (n) => n.code.toLowerCase() === code.toLowerCase() && n.normSetId === (activeProject?.normSetId || 'DM38_2026')
       ) || normsDB.find((n) => n.code.toLowerCase() === code.toLowerCase());
       const qtyVal = normalizeNumberString(cols[3] ?? '1');
+      const boqUnit = (cols[2] || matched?.unit || 'cái').trim();
+      const unitOk = Boolean(matched && areUnitsCompatible(matched.unit, boqUnit));
       return {
         id: 'paste-' + Date.now() + '-' + i,
         rowType: 'work',
         code: matched ? matched.code : code,
         name: (cols[1] || matched?.name || 'Công tác dán từ Excel').replace(/\n/g, ' ').trim(),
-        unit: (cols[2] || matched?.unit || 'cái').trim(),
-        normUnit: matched?.unit || (cols[2] || 'cái').trim(),
+        unit: boqUnit,
+        normUnit: matched?.unit || boqUnit,
         quantity: qtyVal,
         qtyExpr: String(qtyVal),
         qtyError: null,
-        resources: matched ? matched.resources.map((r) => ({ ...r, factor: 1 })) : [],
-        manualPrices: matched ? undefined : { vl: 0, nc: 0, m: 0 }
+        resources: unitOk ? matched.resources.map((r) => ({ ...r, factor: 1 })) : [],
+        manualPrices: unitOk ? undefined : { vl: 0, nc: 0, m: 0 }
       };
     });
     mutateEstimateItems((items) => [...items, ...added]);
@@ -6207,6 +6529,7 @@ function App() {
       } else {
         const matched = normsDB.find((n) => n.code.toLowerCase() === code.toLowerCase() && n.legalStatus === 'ACTIVE') ||
           normsDB.find((n) => n.code.toLowerCase() === code.toLowerCase());
+        const unitOk = Boolean(matched && areUnitsCompatible(matched.unit, unit));
         validItems.push({
           id: 'imp-' + Date.now() + '-' + idx,
           rowType: 'work',
@@ -6217,8 +6540,8 @@ function App() {
           quantity: qty,
           qtyExpr: String(qty),
           qtyError: null,
-          resources: matched ? matched.resources.map((res) => ({ ...res, factor: 1 })) : [],
-          manualPrices: matched ? undefined : { vl: 0, nc: 0, m: 0 }
+          resources: unitOk ? matched.resources.map((res) => ({ ...res, factor: 1 })) : [],
+          manualPrices: unitOk ? undefined : { vl: 0, nc: 0, m: 0 }
         });
       }
     });
@@ -6556,7 +6879,7 @@ function App() {
     );
   };
 
-  // Trích xuất thông số kỹ thuật chuyên sâu để KHÓA CHẶT chủng loại & quy cách (chậm hơn một chút nhưng chính xác tuyệt đối)
+  // Trích xuất thông số kỹ thuật chuyên sâu V2.9.4: Khóa chặt Cáp điện, Đường kính, Chủng loại & ĐVT
   const extractTechSpecs = (text) => {
     const low = String(text || '').toLowerCase();
     // 1. Đường kính (D20, D25, DN50, Ø63, phi 110) và khoảng đường kính (DN80–DN100, D20-D25)
@@ -6576,56 +6899,110 @@ function App() {
       if (isFinite(v) && v >= 6 && v <= 2000) diams.add(v);
     }
 
-    // 2. Tiết diện cáp (3x4, 4x50, 3x2,5...)
-    const cableSections = new Set();
-    const cabRe = /(\d+)\s*[x×]\s*(\d+(?:[.,]\d+)?)/gi;
-    let cm;
-    while ((cm = cabRe.exec(low)) !== null) {
-      cableSections.add(`${cm[1]}x${cm[2].replace(',', '.')}`);
+    // 2. Nhận diện ngữ cảnh Cáp / Dây điện & phân loại chi tiết 6 chủng loại cáp
+    const isTrayContext = /(máng cáp|thang cáp|khay cáp)/i.test(low);
+    const isCableContext =
+      !isTrayContext &&
+      /(cáp\b|dây điện|dây đơn|dây dẫn|xlpe|cxv|cvv|\bcv\b|fr-pvc|dsta|swa|chống cháy\s*fr|tiếp địa|đồng trần)/i.test(low);
+
+    let cableSubtype = null;
+    if (isCableContext) {
+      if (/(cáp mạng|cat5|cat6|utp|ftp)/i.test(low)) cableSubtype = 'CAP_MANG';
+      else if (/cáp quang|\b\d+fo\b/i.test(low)) cableSubtype = 'CAP_QUANG';
+      else if (/(chống cháy|\bfr\b|mica|fr-pvc|lshf|lszh)/i.test(low)) cableSubtype = 'CAP_CHONG_CHAY';
+      else if (/(điều khiển|chống nhiễu|tín hiệu|shield|rs485)/i.test(low)) cableSubtype = 'CAP_DIEU_KHIEN';
+      else if (/(tiếp địa|đồng trần|vàng xanh|nối đất)/i.test(low)) cableSubtype = 'CAP_TIEP_DIA';
+      else if (/(dsta|sta\b|swa\b|bọc giáp|cáp ngầm)/i.test(low)) cableSubtype = 'CAP_BOC_GIAP';
+      else if (/(dây đơn|\bcv\b|cu\/pvc(?!.*xlpe))/i.test(low)) cableSubtype = 'DAY_DON';
+      else cableSubtype = 'CAP_DIEN_LUC';
     }
 
-    // 3. Mác bê tông / vữa (M100, M250, M300, M75, mác 100...)
-    const grades = new Set();
-    const grRe = /(?:mác|m)\s*(75|100|150|200|250|300|350|400|500)\b/gi;
-    let gm;
-    while ((gm = grRe.exec(low)) !== null) grades.add(Number(gm[1]));
+    // 3. Bóc tách tiết diện cáp chuẩn (CHỈ trong ngữ cảnh cáp/dây — tránh nhầm 600x600 gạch/đèn hay 300x100 máng)
+    const cableSections = [];
+    if (isCableContext) {
+      // Dạng tổ hợp: 3x50+1x25, 4x25+E16, 3x2.5+1x1.5
+      const cleanCab = low.replace(/×/g, 'x').replace(/,/g, '.');
+      const comboRe = /(\d+\s*x\s*\d+(?:\.\d+)?(?:\s*\+\s*(?:\d+\s*x\s*|e\s*)?\d+(?:\.\d+)?)+)/gi;
+      let cb;
+      while ((cb = comboRe.exec(cleanCab)) !== null) {
+        cableSections.push(cb[1].replace(/\s+/g, ''));
+      }
+      if (cableSections.length === 0) {
+        const pairRe = /(\d+)\s*x\s*(\d+(?:\.\d+)?)(?:\s*mm2?)?/gi;
+        let pm;
+        while ((pm = pairRe.exec(cleanCab)) !== null) {
+          const cores = Number(pm[1]);
+          const area = Number(pm[2]);
+          if (cores >= 1 && cores <= 60 && area >= 0.5 && area <= 1000) {
+            cableSections.push(`${cores}x${pm[2]}`);
+          }
+        }
+      }
+      // Dạng đơn lõi không ghi "1x": VD "CV 2.5mm2", "Cu/PVC 4mm2", "M50mm2", "tiếp địa 16mm2"
+      if (cableSections.length === 0) {
+        const singleRe = /(?:^|[\s(/])(?:m)?(\d+(?:\.\d+)?)\s*mm2?\b|\bm(10|16|25|35|50|70|95|120)\b/gi;
+        let sm;
+        while ((sm = singleRe.exec(cleanCab)) !== null) {
+          const val = sm[1] || sm[2];
+          if (val) cableSections.push(`1x${val}`);
+        }
+      }
+    }
+    const cableSignature = Array.from(new Set(cableSections)).sort().join('|');
 
-    // 4. Chủng loại vật liệu / Hệ thống (KHÔNG được gộp chéo giữa các chủng loại khác nhau)
+    // 4. Mác bê tông / vữa (M100, M250, M300, M75, mác 100...)
+    const grades = new Set();
+    if (!isCableContext) {
+      const grRe = /(?:mác|m)\s*(75|100|150|200|250|300|350|400|500)\b/gi;
+      let gm;
+      while ((gm = grRe.exec(low)) !== null) grades.add(Number(gm[1]));
+    }
+
+    // 5. Chủng loại vật liệu / Hệ thống (KHÔNG được gộp chéo giữa các chủng loại khác nhau)
     const materials = new Set();
     if (/\bppr\b/i.test(low)) materials.add('PPR');
     if (/\bupvc\b/i.test(low)) materials.add('UPVC');
-    else if (/\bpvc\b/i.test(low) && !/xlpe/i.test(low)) materials.add('PVC');
+    else if (/\bpvc\b/i.test(low) && !isCableContext && !/xlpe/i.test(low)) materials.add('PVC');
     if (/\bhdpe\b/i.test(low)) materials.add('HDPE');
     if (/(thép mạ kẽm|ống thép|thép đen)/i.test(low)) materials.add('ONG_THEP');
     if (/(ống đồng|gas lạnh)/i.test(low)) materials.add('ONG_DONG');
-    if (/(máng cáp|thang cáp|khay cáp)/i.test(low)) materials.add('MANG_CAP');
+    if (isTrayContext) materials.add('MANG_CAP');
     if (/(ống gió|tôn tráng kẽm)/i.test(low)) materials.add('ONG_GIO');
     if (/busway|thanh cái/i.test(low)) materials.add('BUSWAY');
-    if (/(cáp mạng|cat5|cat6|utp|ftp)/i.test(low)) materials.add('CAP_MANG');
-    if (/cáp quang/i.test(low)) materials.add('CAP_QUANG');
-    if (/(cáp điện|xlpe|chống cháy fr|cáp điều khiển)/i.test(low)) materials.add('CAP_DIEN');
+    if (cableSubtype) materials.add(cableSubtype);
     if (/bê tông/i.test(low)) materials.add('BE_TONG');
     if (/cốt thép/i.test(low)) materials.add('COT_THEP');
     if (/ván khuôn/i.test(low)) materials.add('VAN_KHUON');
 
-    // 5. Phân loại cấu kiện (Phụ kiện ống ≠ Phụ kiện máng cáp ≠ Ống thẳng)
+    // 6. Phân loại cấu kiện (Phụ kiện ống ≠ Phụ kiện máng cáp ≠ Ống thẳng ≠ Cáp điện)
     let componentType = 'GENERAL';
-    if (/(cút\b|tê\b|côn thu|măng sông|rắc co|bích nối|chếch\b|y thu|nút bịt)/i.test(low) && !materials.has('MANG_CAP')) {
+    if (/(cút\b|tê\b|côn thu|măng sông|rắc co|bích nối|chếch\b|y thu|nút bịt)/i.test(low) && !isTrayContext) {
       componentType = 'PIPE_FITTING';
-    } else if (materials.has('MANG_CAP') && /(phụ kiện|co ngang|co lên|co xuống|co đứng|ngã ba|hộp nối)/i.test(low)) {
+    } else if (isTrayContext && /(phụ kiện|co ngang|co lên|co xuống|co đứng|ngã ba|hộp nối)/i.test(low)) {
       componentType = 'TRAY_FITTING';
     } else if (/(^|\s)van\s+(cổng|bướm|bi|một chiều|1 chiều|góc|chặn lửa|báo động|xả tràn|giảm áp)/i.test(low)) {
       componentType = 'VALVE';
     } else if (/bơm\b/i.test(low)) {
       componentType = 'PUMP';
-    } else if (/ống\b/i.test(low) && !materials.has('CAP_DIEN') && !materials.has('CAP_MANG')) {
+    } else if (isCableContext) {
+      componentType = 'CABLE';
+    } else if (/ống\b/i.test(low)) {
       componentType = 'PIPE';
     }
 
-    return { diams: Array.from(diams), diamRanges, cableSections: Array.from(cableSections), grades: Array.from(grades), materials: Array.from(materials), componentType };
+    return {
+      diams: Array.from(diams),
+      diamRanges,
+      cableSections: Array.from(new Set(cableSections)),
+      cableSignature,
+      cableSubtype,
+      grades: Array.from(grades),
+      materials: Array.from(materials),
+      componentType
+    };
   };
 
-  // AI Matching v2.9.3: Khóa chặt chủng loại vật liệu, đường kính/tiết diện/mác & loại phụ kiện
+  // AI Matching v2.9.4: Khóa chặt Cáp điện (chủng loại + tiết diện chính xác 100%), Ống (vật liệu + D/DN) & ĐVT (khác ĐVT => KHÔNG gắn đơn giá)
   const matchNormForDescription = (desc, boqUnit) => {
     const low = String(desc || '').toLowerCase();
     const normBoqU = normalizeUnitStr(boqUnit);
@@ -6640,29 +7017,42 @@ function App() {
         const normTokens = Array.from(new Set(normLow.split(/[\s,./()–-]+/).filter((w) => w.length >= 2)));
 
         // --- CỔNG KIỂM SOÁT CỨNG (HARD TECHNICAL GATES) ---
-        const compatible = !normBoqU || areUnitsCompatible(n.unit, boqUnit);
+        const unitCompatible = !normBoqU || areUnitsCompatible(n.unit, boqUnit);
         let specMismatchReason = null;
 
-        // Gate 1: Xung đột loại cấu kiện (VD: Cút ống nước KHÔNG BAO GIỜ khớp Phụ kiện máng cáp hay Ống thẳng)
-        if (boqSpecs.componentType === 'PIPE_FITTING' && normSpecs.componentType !== 'PIPE_FITTING') {
-          specMismatchReason = 'Khác chủng loại: Phụ kiện ống (cút/tê/côn) không khớp định mức ống thẳng hoặc máng cáp';
-        } else if (boqSpecs.componentType === 'TRAY_FITTING' && normSpecs.componentType !== 'TRAY_FITTING') {
-          specMismatchReason = 'Khác chủng loại: Phụ kiện thang máng cáp';
-        } else if (boqSpecs.componentType === 'PIPE' && (normSpecs.componentType === 'PIPE_FITTING' || normSpecs.componentType === 'TRAY_FITTING')) {
-          specMismatchReason = 'Khác chủng loại: Ống thẳng không khớp phụ kiện';
+        // Gate 0: Khác đơn vị tính định mức => CHẶN gắn đơn giá
+        if (!unitCompatible) {
+          specMismatchReason = `Khác ĐVT với định mức: BOQ ("${boqUnit}") ≠ ĐM ("${n.unit}") — Không gắn đơn giá`;
         }
 
-        // Gate 2: Xung đột chủng loại vật liệu (PPR ≠ uPVC ≠ HDPE ≠ Ống thép ≠ Máng cáp)
-        if (!specMismatchReason && boqSpecs.materials.length > 0 && normSpecs.materials.length > 0) {
-          const sharedMat = boqSpecs.materials.filter((m) => normSpecs.materials.includes(m));
-          if (sharedMat.length === 0) {
-            specMismatchReason = `Khác vật liệu: BOQ (${boqSpecs.materials.join('/')}) ≠ ĐM (${normSpecs.materials.join('/')})`;
+        // Gate 1: Xung đột loại cấu kiện
+        if (!specMismatchReason) {
+          if (boqSpecs.componentType === 'PIPE_FITTING' && normSpecs.componentType !== 'PIPE_FITTING') {
+            specMismatchReason = 'Khác chủng loại: Phụ kiện ống (cút/tê/côn) không khớp định mức ống thẳng hoặc máng cáp';
+          } else if (boqSpecs.componentType === 'TRAY_FITTING' && normSpecs.componentType !== 'TRAY_FITTING') {
+            specMismatchReason = 'Khác chủng loại: Phụ kiện thang máng cáp';
+          } else if (boqSpecs.componentType === 'PIPE' && (normSpecs.componentType === 'PIPE_FITTING' || normSpecs.componentType === 'TRAY_FITTING')) {
+            specMismatchReason = 'Khác chủng loại: Ống thẳng không khớp phụ kiện';
+          } else if (boqSpecs.componentType === 'CABLE' && normSpecs.componentType !== 'CABLE') {
+            specMismatchReason = 'Khác chủng loại: Cáp/dây điện không khớp công tác phi cáp';
           }
         }
 
-        // Gate 3: Xung đột đường kính D / DN (VD: PPR D63/D50/D40/D32/D20 KHÔNG BAO GIỜ gộp chung vào D25!)
+        // Gate 2: Xung đột chủng loại vật liệu / phân loại cáp (PPR ≠ uPVC ≠ HDPE; FR ≠ Cáp thường ≠ Điều khiển ≠ Dây đơn ≠ Tiếp địa)
+        if (!specMismatchReason && boqSpecs.materials.length > 0 && normSpecs.materials.length > 0) {
+          const sharedMat = boqSpecs.materials.filter((m) => normSpecs.materials.includes(m));
+          // Cho phép CAP_BOC_GIAP khớp CAP_DIEN_LUC nếu cùng tiết diện, nhưng CHẶN tuyệt đối FR / Điều khiển / Dây đơn / Tiếp địa / Mạng / Quang
+          const allowArmoredFallback =
+            (boqSpecs.cableSubtype === 'CAP_BOC_GIAP' && normSpecs.cableSubtype === 'CAP_DIEN_LUC') ||
+            (boqSpecs.cableSubtype === 'CAP_DIEN_LUC' && normSpecs.cableSubtype === 'CAP_BOC_GIAP');
+          if (sharedMat.length === 0 && !allowArmoredFallback) {
+            specMismatchReason = `Khác chủng loại vật tư: BOQ (${boqSpecs.materials.join('/')}) ≠ ĐM (${normSpecs.materials.join('/')})`;
+          }
+        }
+
+        // Gate 3: Xung đột đường kính D / DN (chỉ áp dụng khi không phải công tác cáp điện)
         let exactDiamMatch = false;
-        if (!specMismatchReason && boqSpecs.diams.length > 0 && (normSpecs.diams.length > 0 || normSpecs.diamRanges.length > 0)) {
+        if (!specMismatchReason && boqSpecs.componentType !== 'CABLE' && boqSpecs.diams.length > 0 && (normSpecs.diams.length > 0 || normSpecs.diamRanges.length > 0)) {
           const matchesAnyDiam = boqSpecs.diams.some((bd) => {
             if (normSpecs.diams.includes(bd)) return true;
             return normSpecs.diamRanges.some(([mn, mx]) => bd >= mn && bd <= mx);
@@ -6677,14 +7067,17 @@ function App() {
           }
         }
 
-        // Gate 4: Xung đột tiết diện cáp (3x4 ≠ 4x50)
+        // Gate 4: Khóa chặt tiết diện cáp điện 100% (3x4 ≠ 4x50; 3x50+1x25 ≠ 4x50; 1x2.5 ≠ 3x2.5; cáp có tiết diện không khớp định mức thiếu tiết diện)
         let exactCableMatch = false;
-        if (!specMismatchReason && boqSpecs.cableSections.length > 0 && normSpecs.cableSections.length > 0) {
-          const sharedCab = boqSpecs.cableSections.some((c) => normSpecs.cableSections.includes(c));
-          if (!sharedCab) {
-            specMismatchReason = `Lệch tiết diện cáp: BOQ (${boqSpecs.cableSections.join(',')}) ≠ ĐM (${normSpecs.cableSections.join(',')})`;
-          } else {
-            exactCableMatch = true;
+        if (!specMismatchReason && boqSpecs.componentType === 'CABLE') {
+          if (boqSpecs.cableSignature && normSpecs.cableSignature) {
+            if (boqSpecs.cableSignature !== normSpecs.cableSignature) {
+              specMismatchReason = `Lệch tiết diện cáp: BOQ (${boqSpecs.cableSignature}) ≠ ĐM (${normSpecs.cableSignature})`;
+            } else {
+              exactCableMatch = true;
+            }
+          } else if (boqSpecs.cableSignature && !normSpecs.cableSignature) {
+            specMismatchReason = `Định mức không ghi rõ tiết diện cáp tương ứng (${boqSpecs.cableSignature})`;
           }
         }
 
@@ -6708,15 +7101,15 @@ function App() {
         const precision = hitsOnBoq / Math.max(2, boqTokens.length);
         const f1Score = (recall + precision) > 0 ? (2 * recall * precision) / (recall + precision) : 0;
 
-        let rawScore = Math.round(f1Score * 75);
+        let rawScore = Math.round(f1Score * 72);
         const normU = normalizeUnitStr(n.unit);
         if (normBoqU) {
           if (normU === normBoqU) rawScore += 14;
-          else if (compatible) rawScore += 8;
-          else rawScore -= 60;
+          else if (unitCompatible) rawScore += 8;
+          else rawScore -= 65;
         }
         if (exactDiamMatch) rawScore += 28;
-        if (exactCableMatch) rawScore += 25;
+        if (exactCableMatch) rawScore += 32;
         if (exactGradeMatch) rawScore += 20;
         if (boqSpecs.materials.length > 0 && boqSpecs.materials.some((m) => normSpecs.materials.includes(m))) {
           rawScore += 18;
@@ -6725,16 +7118,16 @@ function App() {
           rawScore += 12;
         }
         if (specMismatchReason) {
-          rawScore = Math.min(28, Math.max(0, rawScore - 65));
+          rawScore = Math.min(25, Math.max(0, rawScore - 68));
         }
 
         const score = Math.max(0, Math.min(98, rawScore));
-        const convFactor = compatible ? getUnitConversionFactor(n.unit, boqUnit || n.unit) : DecimalMoney.from(1);
+        const convFactor = unitCompatible ? getUnitConversionFactor(n.unit, boqUnit || n.unit) : DecimalMoney.from(1);
         return {
           norm: n,
           score,
-          compatible: compatible && !specMismatchReason,
-          unitCompatible: compatible,
+          compatible: unitCompatible && !specMismatchReason,
+          unitCompatible,
           specMismatchReason,
           convFactorNum: DecimalMoney.toFloatNumber(convFactor)
         };
@@ -6750,18 +7143,22 @@ function App() {
     const best = scored.find((x) => x.compatible) || scored[0];
 
     if (!best || !best.compatible || best.score < 45) {
+      // Kiểm tra xem có mã tên rất giống nhưng bị chặn vì khác ĐVT hay không để báo rõ cho kỹ sư
+      const bestUnitMismatch = scored.find((x) => !x.unitCompatible && x.specMismatchReason);
       const rejectReason = best && best.specMismatchReason
         ? best.specMismatchReason
-        : 'Chưa có mã OFFICIAL_VERIFIED trùng khớp đúng chủng loại/quy cách trong kho TT 38/2026.';
+        : bestUnitMismatch
+        ? `Tên tương tự mã ${bestUnitMismatch.norm.code} nhưng ${bestUnitMismatch.specMismatchReason}`
+        : 'Chưa có mã OFFICIAL_VERIFIED trùng khớp đúng chủng loại/quy cách/ĐVT trong kho TT 38/2026.';
       return {
         suggestedCode: 'KHÔNG ĐỦ CĂN CỨ',
-        normName: 'Chuyển Tạm tính (TT) — Chặn gán nhầm mã khác chủng loại/kích thước',
-        source: 'Bộ lọc quy cách kỹ thuật V2.9.3',
+        normName: 'Chuyển Tạm tính (TT) — Không gắn đơn giá (khác chủng loại / kích thước / ĐVT)',
+        source: 'Bộ lọc quy cách & ĐVT V2.9.4',
         version: '-',
         unit: boqUnit || '-',
         reason: rejectReason,
         confidence: best ? best.score : 0,
-        confirmPoints: [rejectReason, 'Kỹ sư bổ sung định mức nội bộ tại mục 3.3 hoặc nhập giá báo giá thực tế.'],
+        confirmPoints: [rejectReason, 'Kỹ sư bổ sung định mức nội bộ tại mục 3.3 hoặc nhập đơn giá thực tế.'],
         normObj: null,
         convFactorNum: 1,
         top3,
@@ -6774,13 +7171,13 @@ function App() {
       source: best.norm.source,
       version: best.norm.version,
       unit: best.norm.unit,
-      reason: `Khớp chính xác chủng loại & thông số kỹ thuật (${best.norm.category}) trong ${best.norm.source}.`,
+      reason: `Khớp chính xác chủng loại, tiết diện/kích thước & ĐVT (${best.norm.category}) trong ${best.norm.source}.`,
       confidence: best.score,
       confirmPoints: [
         boqUnit && best.norm.unit.toLowerCase() !== boqUnit.toLowerCase()
           ? `Quy đổi ĐVT: BOQ "${boqUnit}" vs Định mức "${best.norm.unit}" (×${best.convFactorNum}).`
-          : 'Đơn vị tính & quy cách kỹ thuật trùng khớp.',
-        'Xác nhận lại áp lực (PN) / vật tư phụ theo bản vẽ thi công.'
+          : 'Đơn vị tính & quy cách kỹ thuật trùng khớp 100%.',
+        'Xác nhận thông số kỹ thuật theo bản vẽ thi công trước khi chốt.'
       ],
       normObj: best.norm,
       convFactorNum: best.convFactorNum,
@@ -8427,7 +8824,7 @@ function App() {
             </div>
             <span className="font-extrabold text-sm tracking-tight whitespace-nowrap">DỰ TOÁN VN_AI</span>
             <span className="hidden xl:inline-block text-[11px] text-blue-100/90 font-medium truncate">
-              • V2.9.3 PRO • {normsDB.length} Định mức nhúng, 8-Sheet Excel, Agent AI 8 Bước &amp; WBS
+              • V2.9.4 PRO • {normsDB.length} Định mức nhúng, 8-Sheet Excel, Agent AI 8 Bước &amp; WBS
             </span>
           </div>
         </div>
@@ -8914,7 +9311,7 @@ function App() {
                 <div className="flex items-start gap-3">
                   <Sparkles className="w-5 h-5 text-amber-300 shrink-0 mt-0.5" />
                   <div>
-                    <div className="font-bold text-sm text-amber-300">2.0 Agent AI — Quy trình Lập Dự toán Chuẩn 8 Bước (V2.9.3)</div>
+                    <div className="font-bold text-sm text-amber-300">2.0 Agent AI — Quy trình Lập Dự toán Chuẩn 8 Bước (V2.9.4)</div>
                     <div className="text-[11px] text-blue-100 mt-0.5">
                       Nguyên tắc an toàn: AI chỉ gợi ý từ kho <b>OFFICIAL_VERIFIED (TT 38/2026)</b>, <b>không bịa mã</b>, <b>không tự đổi giá</b>. Mọi dòng bắt buộc kỹ sư soát &amp; duyệt.
                     </div>
@@ -11606,7 +12003,7 @@ function App() {
           (new Function(compiled))();
         } catch (err) {
           showBootError(
-            'Lỗi biên dịch hoặc khởi chạy ứng dụng (V2.9.3)',
+            'Lỗi biên dịch hoặc khởi chạy ứng dụng (V2.9.4)',
             (err && err.stack) ? err.stack : String(err)
           );
         }
